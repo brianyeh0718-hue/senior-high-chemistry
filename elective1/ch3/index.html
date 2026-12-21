@@ -1,0 +1,933 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>選修化學 I 第三章 液態與溶液</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06142b; --panel:#0b2147; --panel2:#0f2c5c; --line:rgba(120,190,255,.18);
+  --ink:#e8f1ff; --mute:#9fb6d9; --cyan:#36e0ff; --yellow:#ffd84d; --pink:#ff7aa8;
+  --orange:#ff9f43; --green:#3ee08f; --red:#ff5a5a; --radius:16px;
+  --tools-w:250px; --rail-w:60px; --side:var(--tools-w);
+}
+body.tools-min{--side:var(--rail-w)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink); background-color:var(--bg);
+  background-image:
+    linear-gradient(rgba(80,150,255,.07) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(80,150,255,.07) 1px,transparent 1px);
+  background-size:32px 32px;
+  font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; line-height:1.6;
+  padding-left:var(--side); transition:padding-left .2s;
+}
+button{font:inherit;color:inherit;cursor:pointer}
+input{font:inherit}
+
+/* ---------- Hero & nav ---------- */
+.hero{position:relative;min-height:340px;display:flex;align-items:flex-end;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:0;background:url(assets/slides/slide01.jpg) center 0%/cover;opacity:.45;-webkit-mask-image:linear-gradient(180deg,#000 45%,transparent 75%);mask-image:linear-gradient(180deg,#000 45%,transparent 75%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,20,43,.1),rgba(6,20,43,.95))}
+.hero-in{position:relative;z-index:1;padding:40px 24px 28px;max-width:1200px;width:100%;margin:0 auto}
+.kicker{color:var(--cyan);font-weight:700;letter-spacing:.12em;font-size:14px}
+.hero h1{margin:6px 0 4px;font-size:clamp(32px,5vw,56px);font-weight:900;letter-spacing:.04em;text-shadow:0 0 24px rgba(54,224,255,.35)}
+.hero p{margin:0;color:var(--mute);font-size:17px}
+nav.top{position:sticky;top:0;z-index:50;background:rgba(6,20,43,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .in{max-width:1200px;margin:0 auto;padding:10px 24px;display:flex;gap:8px;flex-wrap:wrap}
+nav.top a{color:var(--ink);text-decoration:none;padding:6px 14px;border-radius:999px;border:1px solid var(--line);font-size:15px;background:var(--panel)}
+nav.top a:hover,nav.top a.on{border-color:var(--cyan);color:var(--cyan)}
+nav.top a b{color:var(--yellow);margin-right:6px}
+@media(max-width:700px){nav.top .in{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:8px 16px}nav.top .in::-webkit-scrollbar{display:none}nav.top a{white-space:nowrap}main{padding:8px 16px 80px}}
+
+main{max-width:1200px;margin:0 auto;padding:8px 24px 80px}
+
+/* ---------- Units ---------- */
+.unit{scroll-margin-top:64px;padding:36px 0 12px;border-bottom:1px dashed var(--line)}
+.unit-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:18px}
+.tag{flex:none;font-weight:900;font-size:22px;color:#06142b;background:var(--yellow);border-radius:12px;padding:6px 12px;box-shadow:0 0 18px rgba(255,216,77,.35)}
+.unit-head h2{margin:0;font-size:clamp(24px,3vw,32px);line-height:1.25}
+.unit-head ul{margin:6px 0 0;padding-left:20px;color:var(--mute)}
+.unit-head li{margin:2px 0}
+.grid-a{display:grid;grid-template-columns:3fr 1fr;gap:18px;align-items:start}
+.grid-b{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;margin-top:18px;align-items:start}
+@media(max-width:900px){.grid-a,.grid-b{grid-template-columns:minmax(0,1fr)}}
+.grid-b>*{min-width:0}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.card h3{margin:0 0 10px;font-size:16px;color:var(--cyan);display:flex;align-items:center;gap:8px;letter-spacing:.05em}
+.card h3 .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--cyan);color:#06142b;font-size:13px;font-weight:900}
+
+/* ---------- Carousel ---------- */
+.carousel{outline:none}
+.car-stage{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;touch-action:pan-y}
+.car-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .45s;user-select:none;-webkit-user-drag:none}
+.car-stage img.on{opacity:1}
+.car-btn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:64px;border:none;border-radius:10px;background:rgba(6,20,43,.6);font-size:34px;line-height:1;opacity:.75}
+.car-btn:hover{opacity:1;background:rgba(54,224,255,.35)}
+.car-btn.prev{left:8px}.car-btn.next{right:8px}
+.car-fs{position:absolute;top:8px;right:8px;border:none;border-radius:8px;background:rgba(6,20,43,.6);padding:4px 10px;font-size:18px}
+.car-stage:fullscreen{border-radius:0}
+.car-bar{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.dots{display:flex;gap:6px}
+.dot{width:12px;height:12px;border-radius:50%;border:none;background:rgba(159,182,217,.35);padding:0}
+.dot.on{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.count{color:var(--mute);font-size:14px}
+
+/* ---------- Infographic crop ---------- */
+.info-crop{width:100%;border-radius:12px;background-repeat:no-repeat;cursor:zoom-in;border:1px solid var(--line);background-color:#f6f3ec;transition:transform .2s}
+.info-crop:hover{transform:scale(1.02)}
+.cap{color:var(--mute);font-size:13px;margin-top:6px;text-align:center}
+
+/* ---------- Interactive ---------- */
+.viz svg{width:100%;height:auto;display:block;background:rgba(3,12,28,.55);border-radius:12px;border:1px solid var(--line);touch-action:none}
+.viz .lbl{fill:var(--ink);font-size:15px;font-weight:700;paint-order:stroke;stroke:#06142b;stroke-width:4px}
+.viz .sm{font-size:13px;font-weight:500}
+sup.ex{font-size:.72em;line-height:0;position:relative;top:-.05em;margin-left:.04em;font-weight:inherit}
+.handle{cursor:grab;fill:#fff;stroke:var(--cyan);stroke-width:3}
+.handle:hover{fill:var(--cyan)}
+.readout{margin-top:10px;background:rgba(3,12,28,.55);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:16px}
+.readout .big{font-size:20px;font-weight:700}
+.y{color:var(--yellow)}.c{color:var(--cyan)}.p{color:var(--pink)}.o{color:var(--orange)}.g{color:var(--green)}.r{color:var(--red)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.seg button,.btn{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 14px;font-size:14px}
+.seg button.on,.btn.pri{background:var(--cyan);color:#06142b;border-color:var(--cyan);font-weight:700}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:10px;font-size:15px}
+.ctrl input[type=range]{accent-color:var(--cyan);width:150px;vertical-align:middle}
+.hint{color:var(--mute);font-size:13px;margin:6px 0 0}
+
+/* ---------- Quiz ---------- */
+.q{padding:10px 0;border-bottom:1px dashed var(--line)}
+.qt{margin:0 0 8px;font-size:16px}
+.qt b{color:var(--yellow);margin-right:4px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.opt{text-align:left;border:1px solid var(--line);background:rgba(3,12,28,.5);border-radius:10px;padding:7px 10px;font-size:15px;display:flex;gap:8px;align-items:center}
+.opt span{display:inline-grid;place-items:center;flex:none;width:22px;height:22px;border-radius:6px;background:var(--panel2);font-size:12px;font-weight:700}
+.opt:hover{border-color:var(--cyan)}
+.answered .opt{cursor:default}
+.opt.right{border-color:var(--green);background:rgba(62,224,143,.18)}
+.opt.wrong{border-color:var(--red);background:rgba(255,90,90,.18)}
+.exp{margin:6px 0 0;font-size:14px;display:none}
+.exp.ok{display:block;color:var(--green)}.exp.no{display:block;color:#ffb3b3}
+.q-foot{display:flex;justify-content:space-between;align-items:center;padding-top:10px}
+.score{font-weight:700;color:var(--yellow)}
+
+/* ---------- YouTube ---------- */
+.yt-player{aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.yt-player iframe{width:100%;height:100%;border:0;display:block}
+.yt-bar{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.yt-bar a{color:var(--cyan);font-size:14px}
+
+/* ---------- Review ---------- */
+.review-grid{display:grid;grid-template-columns:2fr 1fr;gap:18px;align-items:start}
+@media(max-width:900px){.review-grid{grid-template-columns:1fr}}
+.full-info{width:100%;border-radius:12px;cursor:zoom-in;display:block}
+video{width:100%;border-radius:12px;background:#000;display:block}
+
+/* ---------- Lightbox / big overlay ---------- */
+.overlay{position:fixed;inset:0;z-index:2000;background:rgba(2,8,20,.88);display:none;place-items:center;padding:20px}
+.overlay.on{display:grid}
+.overlay img{max-width:96vw;max-height:94vh;border-radius:10px}
+#bigShow .bignum{font-size:min(38vw,60vh);font-weight:900;line-height:1;color:var(--yellow);text-shadow:0 0 60px rgba(255,216,77,.5);font-variant-numeric:tabular-nums}
+#bigShow .bigsub{text-align:center;color:var(--mute);font-size:22px;margin-top:10px}
+#bigShow.alarm .bignum{color:var(--red);animation:blink .5s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+
+/* ---------- Tools panel ---------- */
+/* 左側直式工具列：固定在左邊、整個高度；頁面內容用 body 的 padding-left 讓位，所以不會被遮住。
+   收合時變成 60px 寬的圖示列（body.tools-min）。 */
+.tools{position:fixed;left:0;top:0;bottom:0;width:var(--side);z-index:1000;background:rgba(11,33,71,.98);border-right:1px solid rgba(54,224,255,.45);box-shadow:4px 0 24px rgba(0,0,0,.35);display:flex;flex-direction:column;transition:width .2s}
+.tools-head{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:12px;background:linear-gradient(180deg,#123a78,#0e2d5f);user-select:none;font-weight:700;white-space:nowrap}
+.tools-head button{border:none;background:rgba(255,255,255,.14);border-radius:8px;width:34px;height:30px;font-size:16px;flex:none}
+.tools-body{flex:1;overflow-y:auto;overflow-x:hidden;padding:12px 14px 16px}
+.tool-tabs{display:grid;grid-template-columns:1fr;gap:6px;margin-bottom:12px}
+.tool-tabs button{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 10px;font-size:15px;display:flex;align-items:center;gap:8px;text-align:left;white-space:nowrap}
+.tool-tabs i{font-style:normal;font-size:20px;line-height:1}
+.tool-tabs button.on{background:var(--cyan);color:#06142b;font-weight:700;border-color:var(--cyan)}
+.tools.min .tools-head{justify-content:center;padding:12px 0}
+.tools.min .tools-head .lbl,.tools.min .tool-tabs span,.tools.min .tool-pane{display:none!important}
+.tools.min .tools-body{padding:10px 8px}
+.tools.min .tool-tabs button{justify-content:center;padding:10px 0}
+.tool-pane{display:none}.tool-pane.on{display:block}
+.trow{display:flex;gap:6px;align-items:center;margin:8px 0;flex-wrap:wrap}
+.trow input[type=number]{width:70px;padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:#06142b;color:var(--ink)}
+.tbtn{flex:1;border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:7px 4px;font-size:14px}
+.tbtn.on{border-color:var(--cyan);color:var(--cyan)}
+.tbig{width:100%;border:none;border-radius:12px;padding:10px;font-size:17px;font-weight:900;background:linear-gradient(90deg,var(--yellow),#ffb84d);color:#06142b;margin:6px 0}
+.tbig.stop{background:linear-gradient(90deg,var(--pink),var(--red));color:#fff}
+.lot-num{text-align:center;font-size:72px;font-weight:900;color:var(--yellow);line-height:1.1;font-variant-numeric:tabular-nums;min-height:80px}
+.lot-hist{display:flex;flex-wrap:wrap;gap:4px;min-height:24px;font-size:13px}
+.lot-hist span{background:var(--panel2);border-radius:6px;padding:1px 7px}
+.lot-info{font-size:13px;color:var(--mute)}
+.chk{font-size:14px;display:flex;gap:6px;align-items:center}
+.timer-disp{text-align:center;font-size:64px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--cyan);line-height:1.15}
+.timer-disp.alarm{color:var(--red);animation:blink .5s steps(2) infinite}
+.swatches{display:flex;gap:8px;margin:8px 0}
+.sw{width:30px;height:30px;border-radius:50%;border:3px solid transparent;padding:0}
+.sw.on{border-color:#fff;box-shadow:0 0 0 2px var(--cyan)}
+#ink{position:fixed;inset:0;z-index:900;pointer-events:none}
+#ink.active{pointer-events:auto;cursor:crosshair}
+body.inking .tools{box-shadow:inset 0 0 0 3px var(--pink),4px 0 24px rgba(0,0,0,.35)}
+@media(max-width:700px){:root{--tools-w:210px;--rail-w:52px}}
+.info-strip{margin-bottom:18px}
+.stack{display:grid;gap:18px;align-content:start}
+.info-strip .info-crop{max-width:1100px;margin:0 auto}
+/* ---------- Mind map ---------- */
+.mm-root{text-align:center;margin:0 auto 16px;max-width:420px;padding:12px 18px;border-radius:14px;background:linear-gradient(90deg,#36e0ff,#7aa8ff);color:#06142b;font-weight:900;font-size:22px;box-shadow:0 0 24px rgba(54,224,255,.35)}
+.mm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.mm-br{border:1px solid var(--line);border-top:4px solid var(--bc);border-radius:14px;background:rgba(3,12,28,.5);padding:10px 12px}
+.mm-br h4{margin:0 0 8px;color:var(--bc);font-size:17px}
+.mm-br details{margin:6px 0;border-left:2px solid var(--bc);padding-left:10px}
+.mm-br summary{cursor:pointer;font-weight:700;font-size:15px;list-style:none}
+.mm-br summary::-webkit-details-marker{display:none}
+.mm-br summary::before{content:'▸ ';color:var(--bc)}
+.mm-br details[open]>summary::before{content:'▾ '}
+.mm-leaf{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.mm-leaf span{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:3px 9px;font-size:14px}
+/* ---------- Flashcards ---------- */
+.fc-wrap{max-width:760px;margin:0 auto}
+.fc{perspective:1200px;cursor:pointer;height:280px;outline:none}
+.fc-in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;display:grid;place-items:center;padding:24px 28px;text-align:center;font-size:clamp(18px,2.6vw,26px);font-weight:700;line-height:1.5;overflow:auto}
+.fc-front{background:linear-gradient(160deg,#123a78,#0b2147);border:2px solid var(--cyan)}
+.fc-back{background:linear-gradient(160deg,#1b4d3a,#0b2a24);border:2px solid var(--green);transform:rotateY(180deg);font-weight:500}
+.fc-tag{position:absolute;top:10px;left:14px;font-size:13px;color:var(--mute);font-weight:500}
+.fc-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-top:12px}
+.fc-stat{color:var(--mute);font-size:14px;text-align:center;margin-top:8px}
+@media(max-width:700px){.fc{height:320px}}
+.viz text.y{fill:var(--yellow)}.viz text.c{fill:var(--cyan)}.viz text.p{fill:var(--pink)}.viz text.o{fill:var(--orange)}.viz text.g{fill:var(--green)}
+.seg button:disabled{opacity:.4}
+.ctrl input[type=range]:disabled{opacity:.35}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="kicker">高中選修化學 I（龍騰版）· 第三章</div>
+    <h1>液態與溶液</h1>
+    <p>3-1 液體的性質與相變化 ｜ 3-2 溶液的形成與濃度 ｜ 3-3 稀薄溶液的依數性質 ｜ 3-4 膠體溶液</p>
+  </div>
+</header>
+
+<nav class="top"><div class="in">
+  <a href="../" title="回到選修化學 I 目錄"><b>⌂</b>選修化學 I</a>
+  <a href="#s1"><b>3-1</b>液體與蒸氣壓</a>
+  <a href="#s2"><b>3-2</b>溶液與濃度</a>
+  <a href="#s3"><b>3-3</b>依數性質</a>
+  <a href="#s4"><b>3-4</b>膠體</a>
+  <a href="#review"><b>★</b>總複習</a>
+</div></nav>
+
+<main>
+
+<!-- ================= 3-1 ================= -->
+<section class="unit" id="s1">
+  <div class="unit-head"><span class="tag">3-1</span><div>
+    <h2>液體的性質與相變化</h2>
+    <ul><li>分子間作用力越強 → 沸點越高、蒸氣壓越低；飽和蒸氣壓只與物質種類和溫度有關，與容器體積、液體量無關</li><li>蒸氣壓 = 外界壓力時沸騰；CO₂ 三相點 5.1 atm，所以乾冰在 1 atm 直接昇華</li></ul>
+  </div></div>
+  <div class="card info-strip"><h3><span class="n">4</span>資訊圖表重點</h3><div class="info-crop" data-crop="s1" role="img" aria-label="資訊圖表：液體"></div><div class="cap">點一下放大全圖</div></div>
+  <div class="grid-b">
+    <div class="card viz"><h3><span class="n">2</span>互動視覺化：飽和蒸氣壓實驗室</h3>
+      <div class="seg" id="v1tabs"><button class="on" data-m="box">密閉容器：有沒有水剩下？</button><button data-m="bp">沸點與外界壓力</button></div>
+      <svg id="v1" viewBox="0 0 520 320"></svg>
+      <div class="ctrl" id="v1boxC">
+        <label>注入水 = <b id="v1mv"></b> g <input type="range" id="v1m" min="0.002" max="0.5" step="0.002" value="0.018"></label>
+        <label>容器體積 = <b id="v1Vv"></b> L <input type="range" id="v1V" min="1" max="10" step="0.1" value="4.1"></label>
+        <label>溫度 = <b id="v1tv"></b> °C <input type="range" id="v1t" min="10" max="60" step="1" value="25"></label>
+      </div>
+      <div class="seg" id="v1pre" style="margin-top:10px"><button data-v="0.018,4.1,25">例題 3-1-3（0.018 g）</button><button data-v="0.18,4.1,25">例題 3-1-3（0.18 g）</button><button data-v="0.18,2.0,25">體積減半</button><button data-v="0.18,4.1,40">加熱到 40°C</button></div>
+      <div class="ctrl" id="v1bpC" hidden>
+        <label>外界壓力 = <b id="v1pv"></b> mmHg <input type="range" id="v1p" min="150" max="1600" step="5" value="760"></label>
+      </div>
+      <div class="seg" id="v1pre2" style="margin-top:10px" hidden><button data-p="760">海平面（760 mmHg）</button><button data-p="480">高山（約 480 mmHg）</button><button data-p="1520">壓力鍋（約 2 atm）</button><button data-p="200">減壓蒸餾（200 mmHg）</button></div>
+      <div class="readout" id="v1out"></div>
+    </div>
+    <div class="stack">
+      <div class="card"><h3><span class="n">1</span>NotebookLM 簡報</h3><div class="carousel" data-slides="2,3,4,5"></div></div>
+      <div class="card"><h3><span class="n">3</span>隨堂評量</h3><div class="quiz" data-quiz="s1"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3-2 ================= -->
+<section class="unit" id="s2">
+  <div class="unit-head"><span class="tag">3-2</span><div>
+    <h2>溶液的形成與濃度</h2>
+    <ul><li>C<sub>M</sub> = 溶質 mol ÷ 溶液 L；C<sub>m</sub> = 溶質 mol ÷ 溶劑 kg；莫耳分率 X = 成分 mol ÷ 總 mol；換算靠密度；稀釋 C₁V₁ = C₂V₂</li><li>氣體溶解度隨溫度升高而減小；亨利定律：定溫下氣體溶解度與分壓成正比 C = kP</li></ul>
+  </div></div>
+  <div class="card info-strip"><h3><span class="n">4</span>資訊圖表重點</h3><div class="info-crop" data-crop="s2" role="img" aria-label="資訊圖表：溶液"></div><div class="cap">點一下放大全圖</div></div>
+  <div class="grid-b">
+    <div class="card viz"><h3><span class="n">2</span>互動視覺化：濃度換算器</h3>
+      <div class="seg" id="v2tabs"><button class="on" data-m="conc">濃度換算</button><button data-m="dil">稀釋</button><button data-m="henry">亨利定律</button></div>
+      <div id="v2concBox">
+        <div class="seg" id="v2sol"><span class="hint" style="margin:4px 6px 0 0">溶質：</span><button data-sol="NaCl,58.5">NaCl</button><button data-sol="NaOH,40">NaOH</button><button data-sol="葡萄糖,180">葡萄糖</button><button class="on" data-sol="乙醇,46">乙醇</button><button data-sol="H₂SO₄,98">H₂SO₄</button><button data-sol="HCl,36.5">HCl</button></div>
+        <svg id="v2" viewBox="0 0 520 260"></svg>
+        <div class="ctrl">
+          <label>溶質 = <b id="v2wv"></b> g <input type="range" id="v2w" min="0.1" max="120" step="0.1" value="9.2"></label>
+          <label>水 = <b id="v2Wv"></b> g <input type="range" id="v2W" min="1" max="1000" step="0.5" value="100"></label>
+          <label>溶液密度 = <b id="v2dv"></b> g/mL <input type="range" id="v2d" min="0.80" max="1.90" step="0.01" value="0.98"></label>
+        </div>
+        <div class="seg" id="v2pre" style="margin-top:10px"><button data-v="乙醇,9.2,100,0.98">例題 3-2-2（乙醇）</button><button data-v="H₂SO₄,98,2,1.84">例題 3-2-3（98% 濃硫酸）</button><button data-v="HCl,36.5,63.5,1.20">評量 5（36.5% 鹽酸）</button><button data-v="NaCl,9.0,991,1.00">生理食鹽水 0.9%</button></div>
+      </div>
+      <div id="v2dilBox" hidden>
+        <svg id="v2b" viewBox="0 0 520 260"></svg>
+        <div class="ctrl">
+          <label>原溶液 C₁ = <b id="v2c1v"></b> M <input type="range" id="v2c1" min="0.5" max="18.4" step="0.1" value="18.4"></label>
+          <label>目標 C₂ = <b id="v2c2v"></b> M <input type="range" id="v2c2" min="0.1" max="6" step="0.1" value="1.0"></label>
+          <label>目標體積 V₂ = <b id="v2v2v"></b> mL <input type="range" id="v2v2" min="50" max="1000" step="10" value="500"></label>
+        </div>
+      </div>
+      <div id="v2henBox" hidden>
+        <div class="seg" id="v2gas"><span class="hint" style="margin:4px 6px 0 0">氣體（25°C）：</span><button class="on" data-gas="O₂,32,0.0013">O₂</button><button data-gas="N₂,28,0.00065">N₂</button><button data-gas="CO₂,44,0.034">CO₂</button></div>
+        <svg id="v2c" viewBox="0 0 520 260"></svg>
+        <div class="ctrl"><label>氣體分壓 = <b id="v2Pv"></b> atm <input type="range" id="v2P" min="0" max="5" step="0.0001" value="0.21"></label></div>
+        <div class="seg" id="v2hpre" style="margin-top:10px"><button data-hv="O₂,0.21">例題 3-2-6（空氣中的氧）</button><button data-hv="O₂,1">純氧 1 atm</button><button data-hv="CO₂,4">汽水（CO₂ 約 4 atm）</button><button data-hv="CO₂,0.0004">打開瓶蓋後（空氣中的 CO₂）</button></div>
+      </div>
+      <div class="readout" id="v2out"></div>
+    </div>
+    <div class="stack">
+      <div class="card"><h3><span class="n">1</span>NotebookLM 簡報</h3><div class="carousel" data-slides="6,7,8,9"></div></div>
+      <div class="card"><h3><span class="n">3</span>隨堂評量</h3><div class="quiz" data-quiz="s2"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3-3 ================= -->
+<section class="unit" id="s3">
+  <div class="unit-head"><span class="tag">3-3</span><div>
+    <h2>稀薄溶液的依數性質</h2>
+    <ul><li>只與溶質粒子數有關：P = X<sub>溶劑</sub>·P°、ΔT<sub>b</sub> = K<sub>b</sub>·C<sub>m</sub>·i、ΔT<sub>f</sub> = K<sub>f</sub>·C<sub>m</sub>·i、π = C<sub>M</sub>·R·T·i</li><li>水 K<sub>b</sub> = 0.52、K<sub>f</sub> = 1.86 °C·kg/mol；NaCl i = 2、CaCl₂ i = 3；滲透是水從稀溶液往濃溶液移動</li></ul>
+  </div></div>
+  <div class="card info-strip"><h3><span class="n">4</span>資訊圖表重點</h3><div class="info-crop" data-crop="s3" role="img" aria-label="資訊圖表：依數性質"></div><div class="cap">點一下放大全圖</div></div>
+  <div class="grid-b">
+    <div class="card viz"><h3><span class="n">2</span>互動視覺化：依數性質實驗室</h3>
+      <div class="seg" id="v3tabs"><button class="on" data-m="t">沸點與凝固點</button><button data-m="pi">滲透壓</button></div>
+      <div class="seg" id="v3sol"><span class="hint" style="margin:4px 6px 0 0">溶質：</span><button data-sol="葡萄糖,1">葡萄糖（i = 1）</button><button class="on" data-sol="尿素,1">尿素（i = 1）</button><button data-sol="蔗糖,1">蔗糖（i = 1）</button><button data-sol="NaCl,2">NaCl（i = 2）</button><button data-sol="CaCl₂,3">CaCl₂（i = 3）</button><button data-sol="K₂SO₄,3">K₂SO₄（i = 3）</button></div>
+      <svg id="v3" viewBox="0 0 520 300"></svg>
+      <div class="ctrl" id="v3tC">
+        <label>重量莫耳濃度 C<sub>m</sub> = <b id="v3mv"></b> m <input type="range" id="v3m" min="0" max="2" step="0.01" value="0.50"></label>
+      </div>
+      <div class="seg" id="v3pre" style="margin-top:10px"><button data-v="尿素,0.50">例題 3-3-3（尿素 0.50 m）</button><button data-v="蔗糖,0.20">評量 8（蔗糖 0.20 m）</button><button data-v="NaCl,0.10">例題 3-3-5（NaCl 0.10 m）</button><button data-v="蔗糖,1.00">實驗：1.0 m 蔗糖</button></div>
+      <div class="ctrl" id="v3piC" hidden>
+        <label>體積莫耳濃度 C<sub>M</sub> = <b id="v3cv"></b> M <input type="range" id="v3c" min="0" max="0.5" step="0.001" value="0.10"></label>
+        <label>溫度 = <b id="v3tv"></b> °C <input type="range" id="v3t" min="0" max="40" step="1" value="27"></label>
+      </div>
+      <div class="seg" id="v3pre2" style="margin-top:10px" hidden><button data-v="NaCl,0.154,37">例題 3-3-6（生理食鹽水）</button><button data-v="NaCl,0.050,27">評量 9（0.050 M NaCl）</button><button data-v="葡萄糖,0.100,27">0.10 M 葡萄糖</button></div>
+      <div class="readout" id="v3out"></div>
+    </div>
+    <div class="stack">
+      <div class="card"><h3><span class="n">1</span>NotebookLM 簡報</h3><div class="carousel" data-slides="10,11,12,13,14"></div></div>
+      <div class="card"><h3><span class="n">3</span>隨堂評量</h3><div class="quiz" data-quiz="s3"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3-4 ================= -->
+<section class="unit" id="s4">
+  <div class="unit-head"><span class="tag">3-4</span><div>
+    <h2>膠體溶液</h2>
+    <ul><li>膠體粒子直徑 1～1000 nm：能通過濾紙、不能通過半透膜；廷得耳效應可區分膠體與真溶液</li><li>膠粒帶同種電荷而穩定；通電會電泳，加電解質會凝聚（明礬淨水、點豆腐）；透析可除去小分子（洗腎）</li></ul>
+  </div></div>
+  <div class="card info-strip"><h3><span class="n">4</span>資訊圖表重點</h3><div class="info-crop" data-crop="s4" role="img" aria-label="資訊圖表：膠體"></div><div class="cap">點一下放大全圖</div></div>
+  <div class="grid-b">
+    <div class="card viz"><h3><span class="n">2</span>互動視覺化：膠體觀察箱</h3>
+      <div class="seg" id="v4sel"><span class="hint" style="margin:4px 6px 0 0">樣品：</span><button data-k="salt">食鹽水</button><button data-k="sugar">糖水</button><button class="on" data-k="fe">氫氧化鐵膠體</button><button data-k="milk">稀牛奶</button><button data-k="starch">澱粉溶液</button><button data-k="mud">泥水</button></div>
+      <svg id="v4" viewBox="0 0 520 300"></svg>
+      <div class="seg" id="v4act" style="margin-top:10px"><button id="v4laser" class="on">🔦 雷射照射</button><button id="v4field">⚡ 通電（電泳）</button><button id="v4salt">🧂 加入電解質</button><button id="v4reset">↺ 重新開始</button></div>
+      <div class="readout" id="v4out"></div>
+      <p class="hint">粒子大小為示意，膠體與懸浮液的粒子被放大很多倍才看得見；真溶液的分子、離子太小，畫面上看不到。</p>
+    </div>
+    <div class="stack">
+      <div class="card"><h3><span class="n">1</span>NotebookLM 簡報</h3><div class="carousel" data-slides="15,16,17"></div></div>
+      <div class="card"><h3><span class="n">3</span>隨堂評量</h3><div class="quiz" data-quiz="s4"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Review ================= -->
+<section class="unit" id="review">
+  <div class="unit-head"><span class="tag">★</span><div>
+    <h2>總複習</h2>
+    <ul><li>本章重點總整理、形成性評量 10 題（附答案）、完整資訊圖表與教學影片</li></ul>
+  </div></div>
+  <div class="review-grid">
+    <div>
+      <div class="card"><h3><span class="n">1</span>NotebookLM 簡報：總整理與形成性評量</h3><div class="carousel" data-slides="1,18,19,20,21"></div></div>
+      <div class="card" style="margin-top:18px"><h3><span class="n">▶</span>NotebookLM 教學影片</h3>
+        <div class="yt-player" id="mainVideo"><iframe src="https://www.youtube.com/embed/grkds4WxIzE?rel=0&amp;playsinline=1" title="選修化學 I 第三章 液態與溶液 教學影片" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <div class="yt-bar"><span class="hint" style="margin:0">若無法播放，請改在 YouTube 觀看</span><a href="https://www.youtube.com/watch?v=grkds4WxIzE" target="_blank" rel="noopener">在 YouTube 開啟 ↗</a></div>
+      </div>
+    </div>
+    <div class="card"><h3><span class="n">4</span>完整資訊圖表</h3><img class="full-info" src="assets/infographic.jpg" alt="液態與溶液章節完整資訊圖表"><div class="cap">點一下放大</div></div>
+  </div>
+</section>
+</main>
+
+<!-- ================= Tools ================= -->
+<aside class="tools" id="tools">
+  <div class="tools-head" id="toolsHead"><span class="lbl">🧰 教學工具</span><button id="toolsMin" title="收合成工具列">«</button></div>
+  <div class="tools-body">
+    <div class="tool-tabs">
+      <button class="on" data-t="lot" title="抽籤"><i>🎲</i><span>抽籤</span></button><button data-t="timer" title="計時器"><i>⏱</i><span>計時</span></button><button data-t="pen" title="畫筆"><i>✏️</i><span>畫筆</span></button>
+    </div>
+
+    <div class="tool-pane on" data-p="lot">
+      <div class="trow">座號 <input type="number" id="lotFrom" value="1" min="1"> 到 <input type="number" id="lotTo" value="30" min="1"></div>
+      <label class="chk"><input type="checkbox" id="lotNoRep" checked> 抽過的不重複</label>
+      <div class="lot-num" id="lotNum">?</div>
+      <button class="tbig" id="lotGo">🎲 開始抽籤</button>
+      <div class="lot-info" id="lotInfo">已抽：</div>
+      <div class="lot-hist" id="lotHist"></div>
+      <div class="trow"><button class="tbtn" id="lotReset">清除紀錄</button><label class="chk" style="flex:1"><input type="checkbox" id="lotBig" checked> 放大顯示</label></div>
+    </div>
+
+    <div class="tool-pane" data-p="timer">
+      <div class="timer-disp" id="tDisp">03:00</div>
+      <div class="trow">
+        <button class="tbtn" data-s="30">30秒</button><button class="tbtn" data-s="60">1分</button><button class="tbtn" data-s="180">3分</button><button class="tbtn" data-s="300">5分</button><button class="tbtn" data-s="600">10分</button>
+      </div>
+      <div class="trow">
+        <button class="tbtn" data-d="-60">−1分</button><button class="tbtn" data-d="-10">−10秒</button><button class="tbtn" data-d="10">+10秒</button><button class="tbtn" data-d="60">+1分</button>
+      </div>
+      <button class="tbig" id="tStart">▶ 開始</button>
+      <div class="trow"><button class="tbtn" id="tReset">↺ 重設</button><button class="tbtn" id="tBig">⛶ 放大</button><label class="chk"><input type="checkbox" id="tSound" checked> 鈴聲</label></div>
+    </div>
+
+    <div class="tool-pane" data-p="pen">
+      <button class="tbig" id="penToggle">✏️ 開始畫筆</button>
+      <div class="swatches" id="penColors"></div>
+      <div class="trow">粗細 <input type="range" id="penSize" min="2" max="24" value="5" style="flex:1;accent-color:var(--cyan)"></div>
+      <div class="trow" id="penModes"><button class="tbtn on" data-m="pen">畫筆</button><button class="tbtn" data-m="hl">螢光筆</button><button class="tbtn" data-m="er">橡皮擦</button></div>
+      <div class="trow"><button class="tbtn" id="penUndo">↶ 復原</button><button class="tbtn" id="penClear">🗑 全部清除</button></div>
+      <p class="hint">畫的內容會跟著頁面捲動。按 Esc 結束畫筆。</p>
+    </div>
+  </div>
+</aside>
+
+<canvas id="ink"></canvas>
+<div class="overlay" id="lightbox"><img alt="放大圖"></div>
+<div class="overlay" id="bigShow"><div><div class="bignum" id="bigNum"></div><div class="bigsub" id="bigSub">點任意處關閉</div></div></div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function txt(g,x,y,s,cls='lbl',anchor='middle'){const t=el('text',{x,y,class:cls,'text-anchor':anchor,'dominant-baseline':'middle'},g);t.textContent=s;return t;}
+const D=Math.PI/180;
+function norm(d){while(d<=-Math.PI)d+=2*Math.PI;while(d>Math.PI)d-=2*Math.PI;return d;}
+function arcD(P,Q,R,r,sector){const a1=Math.atan2(Q.y-P.y,Q.x-P.x);const d=norm(Math.atan2(R.y-P.y,R.x-P.x)-a1);const a2=a1+d;
+  const x1=P.x+r*Math.cos(a1),y1=P.y+r*Math.sin(a1),x2=P.x+r*Math.cos(a2),y2=P.y+r*Math.sin(a2);
+  const s=`A${r},${r} 0 0 ${d>0?1:0} ${x2.toFixed(1)},${y2.toFixed(1)}`;
+  return sector?`M${P.x},${P.y} L${x1.toFixed(1)},${y1.toFixed(1)} ${s} Z`:`M${x1.toFixed(1)},${y1.toFixed(1)} ${s}`;}
+function midDir(P,Q,R){const a1=Math.atan2(Q.y-P.y,Q.x-P.x);return a1+norm(Math.atan2(R.y-P.y,R.x-P.x)-a1)/2;}
+function ang(P,Q,R){return Math.abs(norm(Math.atan2(Q.y-P.y,Q.x-P.x)-Math.atan2(R.y-P.y,R.x-P.x)))/D;}
+function dist(P,Q){return Math.hypot(P.x-Q.x,P.y-Q.y);}
+function svgPt(svg,e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
+function drag(svg,h,onMove){h.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();h.setPointerCapture(e.pointerId);
+  const mv=ev=>onMove(svgPt(svg,ev));const up=()=>{h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up);};
+  h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up);});}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const f0=v=>Math.round(v), f1=v=>(Math.round(v*10)/10).toString();
+
+/* ================= Carousel ================= */
+function buildCarousel(root){
+  const ids=root.dataset.slides.split(',').map(Number);
+  root.innerHTML=`<div class="car-stage">${ids.map((n,i)=>`<img src="assets/slides/slide${String(n).padStart(2,'0')}.jpg" alt="簡報第 ${n} 頁" class="${i?'':'on'}" draggable="false">`).join('')}
+    <button class="car-btn prev" aria-label="上一張">‹</button><button class="car-btn next" aria-label="下一張">›</button>
+    <button class="car-fs" title="全螢幕播放">⛶</button></div>
+    <div class="car-bar"><div class="dots">${ids.map((n,i)=>`<button class="dot ${i?'':'on'}" aria-label="第 ${i+1} 張"></button>`).join('')}</div><span class="count">1 / ${ids.length}</span></div>`;
+  let i=0;const st=$('.car-stage',root),imgs=$$('img',root),dots=$$('.dot',root),cnt=$('.count',root);
+  const go=k=>{i=(k+ids.length)%ids.length;imgs.forEach((im,j)=>im.classList.toggle('on',j===i));dots.forEach((d,j)=>d.classList.toggle('on',j===i));cnt.textContent=`${i+1} / ${ids.length}`;};
+  $('.prev',root).onclick=()=>go(i-1);$('.next',root).onclick=()=>go(i+1);
+  dots.forEach((d,j)=>d.onclick=()=>go(j));
+  root.tabIndex=0;
+  const key=e=>{if(e.key==='ArrowLeft'){go(i-1);e.preventDefault();}if(e.key==='ArrowRight'){go(i+1);e.preventDefault();}};
+  root.addEventListener('keydown',key);
+  document.addEventListener('keydown',e=>{if(document.fullscreenElement===st)key(e);});
+  $('.car-fs',root).onclick=()=>{document.fullscreenElement?document.exitFullscreen():st.requestFullscreen&&st.requestFullscreen();};
+  let sx=null;st.addEventListener('pointerdown',e=>{if(!e.target.closest('button'))sx=e.clientX;});
+  st.addEventListener('pointerup',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>50)go(i+(e.clientX<sx?1:-1));sx=null;});
+}
+$$('.carousel').forEach(buildCarousel);
+/* ================= Infographic crops ================= */
+const IW=1530,IH=2720;
+const CROPS={s1:[44,430,1452,486],s2:[44,932,1452,482],s3:[44,1432,1452,480],s4:[44,1928,1452,472]};
+const lb=$('#lightbox');
+function openLB(src){$('img',lb).src=src;lb.classList.add('on');}
+lb.onclick=()=>lb.classList.remove('on');
+$$('.info-crop').forEach(r=>{const[x,y,w,h]=CROPS[r.dataset.crop];
+  r.style.aspectRatio=`${w}/${h}`;r.style.backgroundImage='url(assets/infographic.jpg)';
+  r.style.backgroundSize=`${IW/w*100}% auto`;r.style.backgroundPosition=`${x/(IW-w)*100}% ${y/(IH-h)*100}%`;
+  r.onclick=()=>openLB('assets/infographic.jpg');});
+$('.full-info').onclick=()=>openLB('assets/infographic.jpg');
+
+function segTabs(root,cb){$$('button',root).forEach(b=>b.addEventListener('click',()=>{$$('button',root).forEach(x=>x.classList.toggle('on',x===b));cb(b);}));}
+/* ================= Quiz ================= */
+const QUIZ={
+ s1:[
+  {q:'下列物質中，何者的沸點最高？',o:['CH₄','H₂O','H₂S','HCl'],a:1,e:'H₂O 分子間有氫鍵，作用力最強，沸點最高（100°C）；H₂S 分子量較大但沒有氫鍵，沸點約 −60°C。'},
+  {q:'25°C 時，附活塞的密閉容器內水與水蒸氣達平衡（24 mmHg）。定溫下把體積拉大為兩倍，且仍有液態水，平衡後水蒸氣壓力為？',o:['12 mmHg','48 mmHg','6 mmHg','24 mmHg'],a:3,e:'飽和蒸氣壓只與溫度和物質種類有關；體積變大時會有更多水蒸發補足，仍為 24 mmHg。用波以耳定律算成 12 mmHg 是常見錯誤。'},
+  {q:'液體「沸騰」的條件是什麼？',o:['液體的蒸氣壓等於外界壓力','溫度一定要達到 100°C','蒸發速率等於凝結速率','液體開始出現蒸發現象'],a:0,e:'蒸氣壓等於外界壓力時，液體內部也能產生氣泡而沸騰；100°C 只是水在 1 atm 下的沸點；蒸發速率等於凝結速率是密閉容器達到飽和的條件。'},
+  {q:'CO₂ 的三相點為 −56.6°C、5.1 atm。在 1 atm 下加熱乾冰，會發生什麼事？',o:['先熔化再沸騰','先沸騰再熔化','直接昇華成氣體','保持固態不變'],a:2,e:'1 atm 低於三相點壓力 5.1 atm，這個壓力下液態 CO₂ 不能存在，乾冰在約 −78°C 直接昇華。'},
+  {q:'25°C 時，將 0.036 g 的水注入 4.1 L 的真空容器中（25°C 水的飽和蒸氣壓 24 mmHg），達平衡時容器內的壓力約為？',o:['約 9.1 mmHg','24 mmHg','約 4.5 mmHg','約 18 mmHg'],a:0,e:'先假設全部汽化：n = 0.0020 mol，P = 0.0020 × 0.082 × 298 ÷ 4.1 ≈ 0.0119 atm ≈ 9.1 mmHg，小於 24 mmHg，表示水全部汽化，壓力就是 9.1 mmHg。'},
+  {q:'承上題的容器（4.1 L、25°C），若改注入 0.36 g 的水，平衡後容器內剩下的液態水約有多少克？',o:['0 g','0.36 g','約 0.27 g','約 0.095 g'],a:2,e:'假設全部汽化的壓力約 91 mmHg，大於 24 mmHg，所以有水剩下。水蒸氣只有 n = (24/760) × 4.1 ÷ (0.082 × 298) ≈ 0.0053 mol ≈ 0.095 g（這是水蒸氣的質量），剩下液態水 0.36 − 0.095 ≈ 0.27 g。'},
+  {q:'壓力鍋內約 2 atm，水約 120°C 才沸騰。下列敘述何者正確？',o:['壓力鍋內的水溫仍是 100°C，只是加熱比較快','高山上氣壓低，水的沸點會高於 100°C','沸點只與液體種類有關，與外界壓力無關','鍋內壓力較大，水要到較高溫，蒸氣壓才等於鍋內壓力，所以水溫較高'],a:3,e:'沸點是蒸氣壓等於外界壓力時的溫度：外壓大沸點高（壓力鍋），外壓小沸點低（高山）。'},
+  {q:'水的相圖中，固—液平衡線（熔化曲線）的斜率為負，代表什麼意義？',o:['加壓會使冰的熔點升高','加壓會使冰的熔點降低，因為冰的密度比水小','水的三相點壓力是 1 atm','超過臨界溫度時，加壓就能把水蒸氣液化'],a:1,e:'冰的密度比水小，加壓有利於體積較小的液態，所以熔點隨壓力增加而降低；水的三相點只有約 0.006 atm；超過臨界溫度，再大的壓力都無法液化。'},
+  {q:'同一溫度下，乙醚 (C₂H₅)₂O、乙醇 C₂H₅OH、水 H₂O 三者中，何者蒸氣壓最大、正常沸點最低？',o:['乙醚','乙醇','水','三者相同'],a:0,e:'乙醚分子間沒有氫鍵，作用力最弱，最容易揮發（沸點 34.6°C）；乙醇和水都有氫鍵，水形成的氫鍵最多，蒸氣壓最小。'}],
+ s2:[
+  {q:'將 4.0 g NaOH（式量 40）溶於水，配成 500 mL 溶液，體積莫耳濃度為？',o:['0.10 M','0.40 M','0.20 M','8.0 M'],a:2,e:'n = 4.0 ÷ 40 = 0.10 mol，C<sub>M</sub> = 0.10 ÷ 0.500 L = 0.20 M。'.replace(/<\/?sub>/g,'')},
+  {q:'一般而言，氣體在水中的溶解度與溫度的關係為何？',o:['溫度越高，溶解度越小','溫度越高，溶解度越大','與溫度無關','只與壓力有關，與溫度無關'],a:0,e:'溫度升高時氣體分子動能變大、較易逸出，溶解度變小，所以溫汽水冒泡比較激烈、夏天魚塘容易缺氧。'},
+  {q:'計算沸點上升與凝固點下降時，使用哪一種濃度（與溫度無關）？',o:['體積莫耳濃度 C<sub>M</sub>','每升溶液所含溶質克數','溶液的密度','重量莫耳濃度 C<sub>m</sub>'],a:3,e:'重量莫耳濃度 = 溶質 mol ÷ 溶劑 kg，質量不隨溫度改變；體積莫耳濃度的體積會隨溫度改變，滲透壓才用它。'},
+  {q:'定溫下，某氣體分壓 1 atm 時，1 L 水可溶解 0.020 g。若分壓提高為 3 atm，1 L 水可溶解多少克？',o:['0.020 g','0.060 g','0.0067 g','0.18 g'],a:1,e:'亨利定律：氣體溶解度（質量）與分壓成正比，0.020 × 3 = 0.060 g。'},
+  {q:'濃鹽酸的重量百分率為 36.5%、密度 1.2 g/mL，其體積莫耳濃度為何？（HCl = 36.5）',o:['1.2 M','10 M','36.5 M','12 M'],a:3,e:'取 1 L 溶液：質量 1200 g，HCl 1200 × 0.365 = 438 g = 12 mol，所以 12 M。公式 C = 1000 × d × 百分率 ÷ M。'},
+  {q:'用 18.4 M 濃硫酸配製 250 mL 的 3.0 M 稀硫酸，需要取濃硫酸約多少 mL？',o:['13.6 mL','40.8 mL','27.2 mL','75.0 mL'],a:1,e:'稀釋時溶質莫耳數不變：V₁ = 3.0 × 250 ÷ 18.4 ≈ 40.8 mL。操作時要把濃硫酸慢慢倒入水中（酸入水）。'},
+  {q:'將 9.2 g 乙醇（分子量 46）溶於 100 g 水中，溶液的重量莫耳濃度與乙醇的莫耳分率各約為多少？',o:['2.0 m；約 0.035','0.092 m；約 0.020','2.0 m；0.20','0.20 m；約 0.035'],a:0,e:'乙醇 0.20 mol ÷ 0.100 kg 水 = 2.0 m；水 100 ÷ 18 ≈ 5.56 mol，X = 0.20 ÷ (0.20 + 5.56) ≈ 0.035。0.20 是乙醇的莫耳數，不是莫耳分率。'},
+  {q:'25°C 時，O₂ 分壓 1 atm 下在水中的溶解度約 1.3 × 10⁻³ M。若讓水與 0.50 atm 的純氧接觸，溶氧量約為多少 mg/L？',o:['約 8.7 mg/L','約 0.65 mg/L','約 21 mg/L','約 42 mg/L'],a:2,e:'C = 1.3 × 10⁻³ × 0.50 = 6.5 × 10⁻⁴ M；乘以 32 g/mol ≈ 0.021 g/L ≈ 21 mg/L。8.7 mg/L 是與空氣（氧分壓 0.21 atm）接觸時的溶氧量。'},
+  {q:'KNO₃ 的溶解度在 60°C 約為 110 g／100 g 水，20°C 約為 31.6 g／100 g 水。將 60°C 的 KNO₃ 飽和溶液 105 g 冷卻到 20°C，約析出多少克 KNO₃？',o:['78.4 g','39.2 g','55 g','15.8 g'],a:1,e:'105 g 飽和溶液中水 50 g、KNO₃ 55 g；20°C 時 50 g 水只能溶 15.8 g，析出 55 − 15.8 = 39.2 g。78.4 g 是 100 g 水時的答案。'}],
+ s3:[
+  {q:'稀薄溶液的「依數性質」只與下列何者有關？',o:['溶質的種類','溶質的顏色','溶劑的體積','溶質粒子的數目（濃度）'],a:3,e:'依數性質（蒸氣壓下降、沸點上升、凝固點下降、滲透壓）只看溶質粒子有多少，與溶質是什麼無關。'},
+  {q:'下列 0.10 m 的水溶液中，何者的凝固點最低？（假設完全解離）',o:['葡萄糖','CaCl₂','NaCl','蔗糖'],a:1,e:'CaCl₂ 解離成 Ca²⁺ 與 2 個 Cl⁻，i = 3，粒子最多，凝固點下降最多（約 −0.56°C）。'},
+  {q:'以半透膜隔開稀溶液與濃溶液，滲透發生的方向為何？',o:['溶質由濃溶液往稀溶液移動','溶劑由濃溶液往稀溶液移動','溶劑（水）由稀溶液往濃溶液移動','溶質與溶劑都能自由通過半透膜'],a:2,e:'半透膜只讓溶劑通過，水從稀溶液流向濃溶液，把濃溶液稀釋。'},
+  {q:'0.50 m 的尿素水溶液，凝固點約為多少？（水的 K<sub>f</sub> = 1.86 °C·kg/mol）',o:['−0.93°C','−0.26°C','−1.86°C','+0.93°C'],a:0,e:'尿素是非電解質，ΔTf = 1.86 × 0.50 = 0.93°C，凝固點 −0.93°C；−0.26 是用 Kb（0.52）算出的沸點上升量。'},
+  {q:'某溫度下水的飽和蒸氣壓為 30 mmHg。將 0.20 mol 非揮發性非電解質溶於 3.8 mol 水中，溶液的蒸氣壓為多少？',o:['1.5 mmHg','30 mmHg','28.5 mmHg','31.5 mmHg'],a:2,e:'拉午耳定律：X水 = 3.8 ÷ 4.0 = 0.95，P = 0.95 × 30 = 28.5 mmHg；1.5 mmHg 是蒸氣壓「下降量」。'},
+  {q:'將 2.0 g 某非電解質溶於 50 g 水中，測得凝固點為 −0.62°C，此物質的分子量約為？（K<sub>f</sub> = 1.86）',o:['120','60','240','12'],a:0,e:'C<sub>m</sub> = 0.62 ÷ 1.86 ≈ 0.333 m；溶質 0.333 × 0.050 ≈ 0.0167 mol；M = 2.0 ÷ 0.0167 ≈ 120 g/mol。'.replace(/<\/?sub>/g,'')},
+  {q:'27°C 時，0.050 M NaCl 溶液的滲透壓約為多少？（假設完全解離，R = 0.082）',o:['1.23 atm','2.46 atm','4.92 atm','0.10 atm'],a:1,e:'i = 2：π = 0.050 × 2 × 0.082 × 300 = 2.46 atm；忘了乘 i 會得到 1.23 atm。'},
+  {q:'25°C 時，苯與甲苯以莫耳數比 1 : 1 混合成理想溶液（苯 P° = 95 mmHg、甲苯 P° = 28 mmHg）。平衡時蒸氣中苯的莫耳分率約為？',o:['0.50','0.23','0.61','約 0.77'],a:3,e:'P苯 = 0.5 × 95 = 47.5，P甲苯 = 0.5 × 28 = 14，P總 = 61.5 mmHg；蒸氣中苯 = 47.5 ÷ 61.5 ≈ 0.77。蒸氣中含較多易揮發的成分，這是分餾的原理。'},
+  {q:'生理食鹽水（0.9% NaCl）與血液等張。若把紅血球放入 0.3% 的 NaCl 溶液中，會發生什麼情形？',o:['皺縮，因為水流出細胞','沒有變化，因為都是 NaCl 溶液','膨脹甚至破裂，因為水流入細胞','NaCl 進入細胞，使細胞變小'],a:2,e:'0.3% NaCl 比細胞內液稀（低張），水經細胞膜由稀往濃（流入細胞），紅血球膨脹甚至破裂（溶血）。'}],
+ s4:[
+  {q:'膠體粒子的直徑大約在什麼範圍？',o:['1～1000 nm','小於 1 nm','大於 1 mm','0.1～1 nm'],a:0,e:'膠體粒子約 1～1000 nm（10⁻⁹～10⁻⁶ m）；小於 1 nm 是真溶液，大於 1000 nm 是懸浮液。'},
+  {q:'下列哪一種方法可以用來區分膠體溶液與真溶液？',o:['用肉眼觀察布朗運動','檢查能否通過濾紙','觀察廷得耳效應','檢查溶液是否透明'],a:2,e:'光束通過膠體時會散射，側面看得到光路（廷得耳效應），真溶液沒有。膠體與真溶液都能通過濾紙，也都可能是透明的；布朗運動要用超顯微鏡才看得到。'},
+  {q:'在煮沸的豆漿中加入少量鹽滷（含 MgCl₂），豆漿會凝結成豆花，這是利用膠體的哪一種性質？',o:['滲透','凝聚（電解質中和膠粒的電荷）','透析','乳化'],a:1,e:'豆漿是帶電的蛋白質膠體，Mg²⁺ 中和膠粒電荷，粒子不再互相排斥而聚集凝結。'},
+  {q:'膠體粒子的布朗運動是什麼原因造成的？',o:['膠體粒子本身會自己游動','重力的作用','膠粒帶同種電荷互相排斥','溶劑分子從各方向不均勻地撞擊膠粒'],a:3,e:'布朗運動是周圍溶劑分子不停、不均勻撞擊膠粒的結果，是分子運動的間接證據。'},
+  {q:'洗腎（血液透析）能除去血液中的尿素，卻不會流失血球與蛋白質，原理是什麼？',o:['廷得耳效應','透析：小分子可以通過透析膜，膠體大小的蛋白質與血球不能','電泳','鹽析'],a:1,e:'透析膜（半透膜）只讓水與小分子、離子通過，膠體粒子與更大的血球留在血液中。'},
+  {q:'紅褐色的氫氧化鐵膠體粒子帶正電。將兩支電極插入此膠體並通電，會觀察到什麼？',o:['紅褐色往正極聚集','顏色均勻分布，沒有變化','膠粒沉到容器中間','紅褐色往負極聚集'],a:3,e:'帶正電的膠粒在電場中向負極移動，這就是電泳，可用來判斷膠粒帶哪一種電荷。'},
+  {q:'要使帶正電的氫氧化鐵膠體凝聚，加入相同濃度的下列溶液，何者效果最好？',o:['NaCl','Na₂SO₄','Na₃PO₄','AlCl₃'],a:2,e:'使膠體凝聚的是與膠粒電荷相反的離子，電荷越高效果越好：PO₄³⁻ ＞ SO₄²⁻ ＞ Cl⁻。AlCl₃ 的 Al³⁺ 帶正電，與膠粒同號，不是主要的凝聚離子。'},
+  {q:'河流出海口常形成三角洲，與膠體的哪一個性質有關？',o:['河水中的泥沙膠體遇到海水中的電解質而凝聚沉積','海水的滲透壓使泥沙溶解','廷得耳效應','海水溫度較低，使泥沙的溶解度增加'],a:0,e:'河水中帶電的泥沙膠粒遇到含大量離子的海水，電荷被中和而凝聚沉積，日積月累形成三角洲。'},
+  {q:'下列有關膠體的敘述，何者「錯誤」？',o:['膠體穩定的主要原因是膠粒帶同種電荷而互相排斥','膠體粒子可以通過濾紙','霧是一種膠體，可以觀察到廷得耳效應','膠體粒子可以通過半透膜，所以能用透析把膠粒除去'],a:3,e:'膠體粒子不能通過半透膜；透析是把膠體中的小分子、離子除去，留下膠體。其他三個敘述都正確。'}]
+};
+function buildQuiz(root){
+  const qs=QUIZ[root.dataset.quiz];let score=0,done=0;
+  root.innerHTML=qs.map((it,k)=>`<div class="q" data-k="${k}"><p class="qt"><b>Q${k+1}</b>${it.q}</p><div class="opts">${it.o.map((o,j)=>`<button class="opt" data-j="${j}"><span>${'ABCD'[j]}</span>${o}</button>`).join('')}</div><p class="exp"></p></div>`).join('')
+    +`<div class="q-foot"><span class="score">得分 0 / ${qs.length}</span><button class="btn" data-reset>重新作答</button></div>`;
+  $$('.q',root).forEach(qd=>{const it=qs[qd.dataset.k];
+    $$('.opt',qd).forEach(b=>b.onclick=()=>{if(qd.classList.contains('answered'))return;qd.classList.add('answered');
+      const ok=+b.dataset.j===it.a;b.classList.add(ok?'right':'wrong');$$('.opt',qd)[it.a].classList.add('right');
+      const ex=$('.exp',qd);ex.textContent=(ok?'✔ 答對了！':'✘ 正解是 '+'ABCD'[it.a]+'。')+' '+it.e;ex.classList.add(ok?'ok':'no');
+      if(ok)score++;done++;$('.score',root).textContent=`得分 ${score} / ${qs.length}`+(done===qs.length&&score===qs.length?'  🎉 全對！':'');});});
+  $('[data-reset]',root).onclick=()=>buildQuiz(root);
+}
+$$('.quiz').forEach(buildQuiz);
+
+/* ================= shared chem helpers ================= */
+const R=0.082;
+const fx=(v,d=2)=>{const s=(Math.round(v*10**d)/10**d).toFixed(d);return s.replace('-','−');};
+const sig=(v,s=3)=>{if(!isFinite(v))return '—';if(v===0)return '0';const d=Math.max(0,s-1-Math.floor(Math.log10(Math.abs(v))));return fx(v,Math.min(d,4));};
+function clear(svg){while(svg.firstChild)svg.removeChild(svg.firstChild);}
+function segT(box,attr,cb){$$('button[data-'+attr+']',box).forEach(b=>b.onclick=()=>{$$('button[data-'+attr+']',box).forEach(x=>x.classList.toggle('on',x===b));cb(b.dataset[attr],b);});}
+/* plot frame: returns mapping functions */
+function frame(g,x0,y0,w,h,xmax,ymax,xl,yl,xt,yt,xmin=0){
+  const X=v=>x0+(v-xmin)/(xmax-xmin)*w, Y=v=>y0+h-v/ymax*h;
+  for(let v=xmin;v<=xmax+1e-9;v+=xt){el('line',{x1:X(v),y1:y0,x2:X(v),y2:y0+h,stroke:'rgba(120,190,255,.12)'},g);txt(g,X(v),y0+h+12,String(Math.round(v*100)/100),'lbl sm');}
+  for(let v=0;v<=ymax+1e-9;v+=yt){el('line',{x1:x0,y1:Y(v),x2:x0+w,y2:Y(v),stroke:'rgba(120,190,255,.12)'},g);txt(g,x0-6,Y(v),String(Math.round(v*100)/100),'lbl sm','end');}
+  el('line',{x1:x0,y1:y0+h,x2:x0+w,y2:y0+h,stroke:'#9fb6d9','stroke-width':1.5},g);
+  el('line',{x1:X(Math.max(0,xmin)),y1:y0,x2:X(Math.max(0,xmin)),y2:y0+h,stroke:'#9fb6d9','stroke-width':1.5},g);
+  txt(g,x0+w,y0+h+28,xl,'lbl sm','end');txt(g,x0-2,y0-12,yl,'lbl sm','start');
+  return {X,Y};
+}
+/* ================= V1: vapour pressure ================= */
+(function(){
+  const svg=$('#v1');let tab='box';
+  /* 水的飽和蒸氣壓表（mmHg）；25°C 依課本取 24 */
+  const VP=[[10,9.2],[15,12.8],[20,17.5],[25,24],[30,31.8],[35,42.2],[40,55.3],[45,71.9],[50,92.5],[55,118.0],[60,149.4]];
+  const vp=t=>{for(let i=0;i<VP.length-1;i++){const[a,pa]=VP[i],[b,pb]=VP[i+1];if(t>=a&&t<=b)return pa+(pb-pa)*(t-a)/(b-a);}return t<10?VP[0][1]:VP[VP.length-1][1];};
+  /* Antoine 經驗式（mmHg、°C）：log P = A − B/(C + t) */
+  const LIQ=[{name:'乙醚',A:6.92032,B:1064.07,C:228.8,col:'#ff7aa8'},{name:'乙醇',A:8.20417,B:1642.89,C:230.3,col:'#ffd84d'},{name:'水',A:8.07131,B:1730.63,C:233.426,col:'#36e0ff'}];
+  const ant=(L,t)=>10**(L.A-L.B/(L.C+t)), bpt=(L,P)=>L.B/(L.A-Math.log10(P))-L.C;
+  function drawBox(){
+    const m=+$('#v1m').value,V=+$('#v1V').value,t=+$('#v1t').value,T=t+273;
+    $('#v1mv').textContent=fx(m,3);$('#v1Vv').textContent=fx(V,1);$('#v1tv').textContent=t;
+    const ns=sig(m/18,3),n=+ns;const Pa=(+ns)*R*T/V,Pam=Pa*760,ps=vp(t);
+    const sat=Pam>=ps;const nv=sat?ps/760*V/(R*T):n,mv=nv*18,ml=Math.max(0,m-mv),Pfin=sat?ps:Pam;
+    clear(svg);
+    const BX=50,BW=180,BOT=280,top=BOT-V/10*210;
+    el('rect',{x:BX-6,y:BOT-222,width:BW+12,height:228,rx:8,fill:'none',stroke:'rgba(200,225,255,.35)','stroke-width':3},svg);
+    el('rect',{x:BX,y:top,width:BW,height:BOT-top,fill:'rgba(54,224,255,.05)'},svg);
+    el('rect',{x:BX-4,y:top-12,width:BW+8,height:12,rx:3,fill:'#9fb6d9'},svg);
+    el('rect',{x:BX+BW/2-5,y:BOT-240,width:10,height:Math.max(0,top-12-(BOT-240)),fill:'#6f86a8'},svg);
+    const lh=ml>0?Math.max(3,ml/0.5*40):0;
+    if(lh)el('rect',{x:BX,y:BOT-lh,width:BW,height:lh,fill:'rgba(54,160,255,.55)'},svg);
+    let seed=5;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+    const nd=Math.min(90,Math.round(nv*9000));
+    for(let i=0;i<nd;i++)el('circle',{cx:BX+5+rnd()*(BW-10),cy:top+5+rnd()*Math.max(4,BOT-top-lh-10),r:3,fill:'#36e0ff'},svg);
+    txt(svg,BX+BW/2,BOT+12,lh?`液態水 ${fx(ml,3)} g`:'沒有液態水','lbl sm');
+    /* pressure bars */
+    const x0=300,Hb=220,yb=270,Pmax=Math.max(ps*1.6,Pam*1.15);
+    const Y=p=>yb-Math.min(p,Pmax)/Pmax*Hb;
+    el('rect',{x:x0,y:Y(Pam),width:50,height:yb-Y(Pam),fill:'rgba(255,255,255,.18)',stroke:'#9fb6d9','stroke-dasharray':'4 3'},svg);
+    txt(svg,x0+25,Y(Pam)-12,`${fx(Pam,1)}`,'lbl sm');txt(svg,x0+25,yb+14,'假設全汽化','lbl sm');
+    el('rect',{x:x0+70,y:Y(Pfin),width:50,height:yb-Y(Pfin),fill:sat?'#ffd84d':'#36e0ff',opacity:.85},svg);
+    txt(svg,x0+95,Y(Pfin)-12,`${fx(Pfin,1)}`,'lbl sm y');txt(svg,x0+95,yb+14,'實際壓力','lbl sm');
+    el('line',{x1:x0-10,y1:Y(ps),x2:x0+140,y2:Y(ps),stroke:'#ff7aa8','stroke-width':2,'stroke-dasharray':'6 4'},svg);
+    txt(svg,x0+142,Y(ps),`飽和 ${fx(ps,1)}`,'lbl sm p','start');
+    txt(svg,x0+60,30,'壓力（mmHg）','lbl sm');
+    $('#v1out').innerHTML=`<div>n = ${fx(m,3)} ÷ 18 = ${ns} mol；假設全部汽化：P = nRT/V = ${ns} × 0.082 × ${T} ÷ ${fx(V,1)} = ${sig(Pa,3)} atm ≈ <b>${fx(Pam,1)} mmHg</b></div>
+      <div class="big">${sat?`${fx(Pam,1)} ≥ ${fx(ps,1)}（${t}°C 飽和蒸氣壓）→ <b class="y">有水剩下，壓力 = 飽和蒸氣壓 ${fx(ps,1)} mmHg</b>`:`${fx(Pam,1)} ＜ ${fx(ps,1)}（${t}°C 飽和蒸氣壓）→ <b class="c">水全部汽化，壓力 = ${fx(Pam,1)} mmHg</b>`}</div>
+      <div>${sat?`水蒸氣 ${sig(nv,3)} mol（約 ${fx(mv,3)} g），剩下液態水約 ${fx(ml,3)} g。改變體積時壓力仍是 ${fx(ps,1)} mmHg，只有液態水的量會變。`:'再多加水或把體積縮小，壓力會上升到飽和蒸氣壓就不再增加。'}</div>
+      <div class="hint" style="margin:4px 0 0">水的飽和蒸氣壓用表列值內插，25°C 依課本取 24 mmHg（精確 23.8）。</div>`;
+  }
+  function drawBP(){
+    const P=+$('#v1p').value;$('#v1pv').textContent=P;
+    clear(svg);
+    const F=frame(svg,60,30,430,240,130,1600,'溫度 (°C)','蒸氣壓 (mmHg)',10,200);
+    LIQ.forEach(L=>{let d='',lt=0,lp=0;for(let t=0;t<=130;t+=1){const p=ant(L,t);if(p>1600){break;}lt=t;lp=p;d+=(d?'L':'M')+F.X(t).toFixed(1)+','+F.Y(p).toFixed(1);}
+      el('path',{d,stroke:L.col,'stroke-width':3,fill:'none'},svg);
+      txt(svg,F.X(lt)-6,F.Y(lp)+4,L.name,'lbl sm '+(L.name==='水'?'c':L.name==='乙醇'?'y':'p'),'end');});
+    el('line',{x1:F.X(0),y1:F.Y(P),x2:F.X(130),y2:F.Y(P),stroke:'#e8f1ff','stroke-width':2,'stroke-dasharray':'7 5'},svg);
+    txt(svg,F.X(129),F.Y(P)-10,`外壓 ${P} mmHg`,'lbl sm','end');
+    const rows=LIQ.map(L=>{const b=bpt(L,P);if(b<=130){el('circle',{cx:F.X(b),cy:F.Y(P),r:6,fill:L.col,stroke:'#06142b','stroke-width':2},svg);
+        el('line',{x1:F.X(b),y1:F.Y(P),x2:F.X(b),y2:F.Y(0),stroke:L.col,'stroke-dasharray':'3 4'},svg);}
+      return `<span style="color:${L.col}">${L.name}</span>：沸點約 <b>${fx(b,1)}°C</b>`;});
+    $('#v1out').innerHTML=`<div class="big">外界壓力 ${P} mmHg（${sig(P/760,3)} atm）時：</div><div>${rows.join('　')}</div>
+      <div>沸騰的條件：<b class="y">液體的蒸氣壓 = 外界壓力</b>。外壓越大，要加熱到越高溫蒸氣壓才追得上，沸點越高；分子間作用力越弱（乙醚），同溫下蒸氣壓越大、沸點越低。</div>
+      <div class="hint" style="margin:4px 0 0">曲線用 Antoine 經驗式計算，正常沸點：乙醚 34.6°C、乙醇 78°C、水 100°C。</div>`;
+  }
+  const draw=()=>tab==='box'?drawBox():drawBP();
+  segT($('#v1tabs'),'m',m=>{tab=m;['v1boxC','v1pre'].forEach(id=>$('#'+id).hidden=m!=='box');['v1bpC','v1pre2'].forEach(id=>$('#'+id).hidden=m!=='bp');draw();});
+  ['v1m','v1V','v1t','v1p'].forEach(id=>$('#'+id).oninput=draw);
+  $$('#v1pre button').forEach(b=>b.onclick=()=>{const[m,V,t]=b.dataset.v.split(',');$('#v1m').value=m;$('#v1V').value=V;$('#v1t').value=t;draw();});
+  $$('#v1pre2 button').forEach(b=>b.onclick=()=>{$('#v1p').value=b.dataset.p;draw();});
+  draw();
+})();
+
+/* ================= V2: concentration ================= */
+(function(){
+  let tab='conc',sol=['乙醇',46],gas=['O₂',32,0.0013];
+  function drawConc(){
+    const w=+$('#v2w').value,W=+$('#v2W').value,d=+$('#v2d').value;
+    $('#v2wv').textContent=fx(w,1);$('#v2Wv').textContent=fx(W,1);$('#v2dv').textContent=fx(d,2);
+    const tot=w+W,ns=sig(w/sol[1],3),n=+ns,Vs=sig(tot/d,4),nw=sig(W/18,3);
+    const pct=w/tot*100,CM=n/(+Vs/1000),Cm=n/(W/1000),X=n/(n+(+nw));
+    const svg=$('#v2');clear(svg);
+    /* beaker */
+    el('path',{d:'M40,40 V220 Q40,236 56,236 H184 Q200,236 200,220 V40',fill:'none',stroke:'#e8f1ff','stroke-width':3},svg);
+    const lv=clamp(+Vs/1100,0.08,1),top=236-lv*190;
+    el('rect',{x:42,y:top,width:156,height:234-top,fill:'rgba(54,160,255,.30)'},svg);
+    let seed=9;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+    const nd=Math.min(120,Math.round(n*40)+2);for(let i=0;i<nd;i++)el('circle',{cx:48+rnd()*144,cy:top+6+rnd()*Math.max(4,226-top),r:3.2,fill:'#ffd84d'},svg);
+    txt(svg,120,24,`${sol[0]} ${fx(w,1)} g + 水 ${fx(W,1)} g`,'lbl sm');
+    txt(svg,120,252,`溶液約 ${Vs} mL`,'lbl sm');
+    const rows=[['重量百分率',fx(pct,2)+' %','c'],['體積莫耳濃度 C_M',sig(CM,3)+' M','y'],['重量莫耳濃度 C_m',sig(Cm,3)+' m','o'],[`莫耳分率 X(${sol[0]})`,fx(X,4),'g']];
+    rows.forEach((r,i)=>{txt(svg,240,50+i*50,r[0],'lbl sm','start');txt(svg,500,50+i*50,r[1],'lbl '+r[2],'end');
+      el('line',{x1:240,y1:72+i*50,x2:500,y2:72+i*50,stroke:'rgba(120,190,255,.2)'},svg);});
+    $$('#v2 text').forEach(t=>{if(t.textContent.includes('C_M')||t.textContent.includes('C_m')){const s=t.textContent;const k=s.indexOf('C_');t.textContent=s.slice(0,k+1);const ts=el('tspan',{'baseline-shift':'sub','font-size':'75%'},t);ts.textContent=s[k+2];}});
+    $('#v2out').innerHTML=`<div>溶質 n = ${fx(w,1)} ÷ ${sol[1]} = ${ns} mol；溶液質量 ${fx(tot,1)} g，體積 = ${fx(tot,1)} ÷ ${fx(d,2)} = ${Vs} mL</div>
+      <div class="big">C<sub>M</sub> = ${ns} ÷ ${sig(+Vs/1000,4)} L = <b class="y">${sig((+ns)/(+Vs/1000),3)} M</b>；C<sub>m</sub> = ${ns} ÷ ${sig(W/1000,4)} kg = <b class="o">${sig((+ns)/(W/1000),3)} m</b></div>
+      <div>重量百分率 = ${fx(w,1)} ÷ ${fx(tot,1)} × 100% = <b class="c">${fx(pct,2)}%</b>；水 ${nw} mol，X(${sol[0]}) = ${ns} ÷ (${ns} + ${nw}) = <b class="g">${fx(X,4)}</b></div>
+      <div class="hint" style="margin:4px 0 0">C<sub>M</sub> 除以「溶液」體積（要用密度換算），C<sub>m</sub> 除以「溶劑」質量。密度請依實際溶液設定。</div>`;
+  }
+  function drawDil(){
+    const c1=+$('#v2c1').value,c2=+$('#v2c2').value,v2=+$('#v2v2').value;
+    $('#v2c1v').textContent=fx(c1,1);$('#v2c2v').textContent=fx(c2,1);$('#v2v2v').textContent=v2;
+    const ok=c2<c1,v1=c2*v2/c1;const svg=$('#v2b');clear(svg);
+    const beaker=(x,h,col,lab,sub)=>{el('path',{d:`M${x},40 V210 Q${x},226 ${x+16},226 H${x+124} Q${x+140},226 ${x+140},210 V40`,fill:'none',stroke:'#e8f1ff','stroke-width':3},svg);
+      const top=226-h;el('rect',{x:x+2,y:top,width:136,height:224-top,fill:col},svg);txt(svg,x+70,24,lab,'lbl sm');txt(svg,x+70,244,sub,'lbl sm y');};
+    beaker(40,clamp(v1/1000*180,3,180),`rgba(255,159,67,${clamp(0.15+c1/18.4*0.75,0.15,0.9)})`,`取原溶液 ${fx(c1,1)} M`,ok?`V₁ ≈ ${fx(v1,1)} mL`:'—');
+    beaker(330,clamp(v2/1000*180,3,180),`rgba(255,159,67,${clamp(0.15+c2/18.4*0.75,0.15,0.9)})`,`稀釋成 ${fx(c2,1)} M`,`${v2} mL`);
+    el('path',{d:'M200,130 H310',stroke:'#36e0ff','stroke-width':3,'marker-end':''},svg);
+    el('path',{d:'M300,122 L312,130 L300,138',stroke:'#36e0ff','stroke-width':3,fill:'none'},svg);
+    txt(svg,255,112,`加水 ${ok?fx(v2-v1,1):'—'} mL`,'lbl sm c');
+    $('#v2out').innerHTML=ok?`<div class="big">C₁V₁ = C₂V₂ → V₁ = ${fx(c2,1)} × ${v2} ÷ ${fx(c1,1)} = <b class="y">${fx(c2*v2/c1,1)} mL</b></div>
+      <div>溶質莫耳數不變：${fx(c2,1)} M × ${v2/1000} L = ${sig(c2*v2/1000,3)} mol。取 ${fx(v1,1)} mL 原溶液，加水到總體積 ${v2} mL（在容量瓶中定容）。</div>
+      <div class="r">⚠ 稀釋濃硫酸要「酸入水」：先放水，再把酸沿玻棒慢慢倒入並攪拌，不可把水倒進濃硫酸。</div>`
+      :`<div class="big r">目標濃度必須小於原溶液濃度，稀釋只能讓濃度變小。</div>`;
+  }
+  function drawHenry(){
+    const P=+$('#v2P').value;$('#v2Pv').textContent=fx(P,P<0.01?4:2);
+    /* 小數字用科學記號；後面的算式都用畫面上顯示的數字計算 */
+    const SUPD={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻'};
+    const sci=v=>{if(!v)return['0',0];if(v>=0.01)return[sig(v,3),+sig(v,3)];const e=Math.floor(Math.log10(v)),m=(v/10**e).toFixed(2);
+      return[`${m} × 10${[...String(e)].map(c=>SUPD[c]).join('')}`,(+m)*10**e];};
+    const [Cs,Cv]=sci(gas[2]*P),[ks]=sci(gas[2]);
+    const C=Cv,mg=C*gas[1]*1000;const svg=$('#v2c');clear(svg);
+    const F=frame(svg,60,30,250,190,5,gas[2]*5*1000,'分壓 (atm)','溶解度 (mM)',1,gas[2]*1000>10?40:gas[2]*1000>1?2:1);
+    el('line',{x1:F.X(0),y1:F.Y(0),x2:F.X(5),y2:F.Y(gas[2]*5*1000),stroke:'#ffd84d','stroke-width':3},svg);
+    el('circle',{cx:F.X(P),cy:F.Y(C*1000),r:6,fill:'#fff',stroke:'#36e0ff','stroke-width':3},svg);
+    /* bottle */
+    el('rect',{x:380,y:60,width:100,height:170,rx:14,fill:'rgba(54,160,255,.22)',stroke:'#e8f1ff','stroke-width':2.5},svg);
+    el('rect',{x:381,y:60,width:98,height:30,rx:12,fill:'rgba(255,255,255,.08)'},svg);
+    let seed=4;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+    const ng=Math.min(60,Math.round(P*12)),nd=Math.min(70,Math.round(C/gas[2]*12));
+    for(let i=0;i<ng;i++)el('circle',{cx:388+rnd()*84,cy:66+rnd()*20,r:2.6,fill:'#ff9f43'},svg);
+    for(let i=0;i<nd;i++)el('circle',{cx:388+rnd()*84,cy:98+rnd()*124,r:2.6,fill:'#ff9f43'},svg);
+    txt(svg,430,46,`${gas[0]} 分壓 ${fx(P,P<0.01?4:2)} atm`,'lbl sm');
+    $('#v2out').innerHTML=`<div class="big">亨利定律 C = kP = ${ks} × ${fx(P,P<0.01?4:2)} = <b class="y">${Cs} M</b></div>
+      <div>${Cs} M × ${gas[1]} g/mol = ${sci(C*gas[1])[0]} g/L ≈ <b class="c">${mg>=1000?Math.round(mg).toLocaleString():sig(mg,3)} mg/L</b>（約 ${mg>=1000?Math.round(mg).toLocaleString():sig(mg,3)} ppm）。分壓變成幾倍，溶解量就變成幾倍。</div>
+      <div class="hint" style="margin:4px 0 0">k 為 25°C 的近似值（O₂ 1.3 × 10⁻³、N₂ 6.5 × 10⁻⁴、CO₂ 3.4 × 10⁻² M/atm）。溫度升高時 k 變小，氣體溶解度下降。CO₂ 會與水作用，嚴格說只近似遵守亨利定律。</div>`;
+  }
+  const draw=()=>tab==='conc'?drawConc():tab==='dil'?drawDil():drawHenry();
+  segT($('#v2tabs'),'m',m=>{tab=m;$('#v2concBox').hidden=m!=='conc';$('#v2dilBox').hidden=m!=='dil';$('#v2henBox').hidden=m!=='henry';draw();});
+  segT($('#v2sol'),'sol',s=>{const[a,b]=s.split(',');sol=[a,+b];draw();});
+  segT($('#v2gas'),'gas',s=>{const[a,b,c]=s.split(',');gas=[a,+b,+c];draw();});
+  ['v2w','v2W','v2d','v2c1','v2c2','v2v2','v2P'].forEach(id=>$('#'+id).oninput=draw);
+  $$('#v2pre button').forEach(b=>b.onclick=()=>{const[s,w,W,d]=b.dataset.v.split(',');$$('#v2sol button').find(x=>x.dataset.sol.startsWith(s+',')).click();
+    $('#v2w').value=w;$('#v2W').value=W;$('#v2d').value=d;draw();});
+  $$('#v2hpre button').forEach(b=>b.onclick=()=>{const[g,p]=b.dataset.hv.split(',');$$('#v2gas button').find(x=>x.dataset.gas.startsWith(g+',')).click();$('#v2P').value=p;draw();});
+  draw();
+})();
+
+/* ================= V3: colligative ================= */
+(function(){
+  const svg=$('#v3');let tab='t',sol=['尿素',1];
+  const KB=0.52,KF=1.86;
+  function drawT(){
+    const m=+$('#v3m').value;$('#v3mv').textContent=fx(m,2);const i=sol[1];
+    const dTb=KB*m*i,dTf=KF*m*i,nw=55.6,X=nw/(nw+i*m),P=X*24;
+    clear(svg);
+    const therm=(x,lab,lo,hi,base,val,col)=>{const top=40,H=200;const Y=v=>top+H-(v-lo)/(hi-lo)*H;
+      el('rect',{x:x-9,y:top-6,width:18,height:H+12,rx:9,fill:'rgba(255,255,255,.08)',stroke:'#9fb6d9'},svg);
+      el('circle',{cx:x,cy:top+H+20,r:16,fill:col},svg);el("rect",{x:x-5,y:Y(clamp(val,lo,hi)),width:10,height:top+H+12-Y(clamp(val,lo,hi)),fill:col},svg);
+      for(let v=lo;v<=hi+1e-9;v+=(hi-lo)/4){el('line',{x1:x+10,y1:Y(v),x2:x+18,y2:Y(v),stroke:'#9fb6d9'},svg);txt(svg,x+22,Y(v),fx(v,2).replace('-','−'),'lbl sm','start');}
+      el('line',{x1:x-40,y1:Y(base),x2:x+12,y2:Y(base),stroke:'#e8f1ff','stroke-dasharray':'4 3'},svg);txt(svg,x-44,Y(base),'純水','lbl sm','end');
+      el("line",{x1:x-40,y1:Y(clamp(val,lo,hi)),x2:x+12,y2:Y(clamp(val,lo,hi)),stroke:col,'stroke-width':2},svg);{const yv=Y(clamp(val,lo,hi)),yb=Y(base);txt(svg,x-44,Math.abs(yv-yb)<16?yb+(yv<=yb?-16:16):yv,'溶液','lbl sm '+(col==='#ff9f43'?'o':'c'),'end');}
+      txt(svg,x,18,lab,'lbl sm');};
+    therm(110,"沸點（°C）",100,100+Math.max(1,Math.ceil(dTb*2.5)/2),100,100+dTb,'#ff9f43');
+    therm(270,"凝固點（°C）",-Math.max(2,Math.ceil(dTf*1.25)),0,0,-dTf,'#36e0ff');
+    /* vapour bar */
+    const x0=400,H=200,top=40;el('rect',{x:x0,y:top,width:40,height:H,fill:'rgba(120,190,255,.1)',stroke:'rgba(120,190,255,.3)'},svg);
+    el('rect',{x:x0,y:top+H-P/24*H,width:40,height:P/24*H,fill:'#3ee08f',opacity:.85},svg);
+    el('rect',{x:x0+50,y:top,width:40,height:H,fill:'#36e0ff',opacity:.5},svg);
+    txt(svg,x0+20,top+H+14,'溶液','lbl sm');txt(svg,x0+70,top+H+14,'純水','lbl sm');
+    txt(svg,x0+45,9,'25°C 蒸氣壓','lbl sm');txt(svg,x0+20,top+H-P/24*H-10,fx(P,2),'lbl sm g');txt(svg,x0+70,top-10,'24','lbl sm');
+    const cmp=[1,2,3].map(k=>`i = ${k}：${fx(-KF*m*k,2).replace('-','−')}°C`).join('　');
+    $('#v3out').innerHTML=`<div class="big">${sol[0]}（i = ${i}）${fx(m,2)} m：ΔT<sub>b</sub> = 0.52 × ${fx(m,2)} × ${i} = <b class="o">${fx(dTb,3)}°C</b>，沸點 ${fx(100+dTb,2)}°C</div>
+      <div class="big">ΔT<sub>f</sub> = 1.86 × ${fx(m,2)} × ${i} = <b class="c">${fx(dTf,3)}°C</b>，凝固點 <b class="c">${fx(-dTf,2).replace('-','−')}°C</b></div>
+      <div>蒸氣壓（1 kg 水 = 55.6 mol）：X水 = 55.6 ÷ (55.6 + ${i} × ${fx(m,2)}) = ${fx(X,4)}，P = ${fx(X,4)} × 24 = <b class="g">${fx(P,2)} mmHg</b></div>
+      <div class="hint" style="margin:4px 0 0">同樣 ${fx(m,2)} m 的凝固點比較：${cmp}（粒子越多，凝固點越低）。i 用完全解離的理想值，實測略小。</div>`;
+  }
+  function drawPi(){
+    const C=+$('#v3c').value,t=+$('#v3t').value,T=t+273,i=sol[1];$('#v3cv').textContent=fx(C,3);$('#v3tv').textContent=t;
+    const pi=(+fx(C,3))*i*R*T,h=pi*10.3;
+    clear(svg);
+    /* U tube */
+    const L=150,Rr=330,base=232,hd=clamp(pi*10,0,120),hl=130-hd/2,hr=130+hd/2;
+    el('path',{d:`M${L},40 V${base} A90,40 0 0 0 ${Rr},${base} V40`,stroke:'rgba(200,225,255,.25)','stroke-width':56,fill:'none'},svg);
+    el('rect',{x:L-26,y:base-hl,width:52,height:hl,fill:'rgba(54,160,255,.45)'},svg);
+    el('rect',{x:Rr-26,y:base-hr,width:52,height:hr,fill:`rgba(255,159,67,${0.25+Math.min(C*i,1)*0.5})`},svg);
+    el('path',{d:`M${L},${base} A90,40 0 0 0 ${Rr},${base}`,stroke:'rgba(120,180,255,.5)','stroke-width':52,fill:'none'},svg);
+    el('line',{x1:240,y1:base+12,x2:240,y2:base+44,stroke:'#ffd84d','stroke-width':5,'stroke-dasharray':'3 3'},svg);
+    txt(svg,240,base+52,'半透膜','lbl sm y');
+    txt(svg,L,26,'純水','lbl sm c');txt(svg,Rr,26,`${sol[0]} 溶液`,'lbl sm o');
+    if(hd>2){el('line',{x1:Rr+40,y1:base-hl,x2:Rr+40,y2:base-hr,stroke:'#ffd84d','stroke-width':2.5},svg);
+      [base-hl,base-hr].forEach(y=>el('line',{x1:L-26,y1:y,x2:Rr+48,y2:y,stroke:'#ffd84d','stroke-dasharray':'4 3'},svg));
+      txt(svg,Rr+48,(2*base-hl-hr)/2,'液面差','lbl sm y','start');}
+    if(C>0){el('path',{d:'M196,212 H276',stroke:'#36e0ff','stroke-width':3},svg);el('path',{d:'M266,204 L278,212 L266,220',stroke:'#36e0ff','stroke-width':3,fill:'none'},svg);txt(svg,236,196,'水','lbl sm c');}
+    txt(svg,470,60,'π','lbl y');txt(svg,470,90,`${sig(pi,3)} atm`,'lbl y');txt(svg,470,120,'≈ 水柱','lbl sm');txt(svg,470,142,`${sig(h,3)} m`,'lbl sm');
+    $('#v3out').innerHTML=`<div class="big">π = C<sub>M</sub> × i × R × T = ${fx(C,3)} × ${i} × 0.082 × ${T} = <b class="y">${sig(pi,3)} atm</b></div>
+      <div>水從純水那一側通過半透膜流向溶液（稀 → 濃），溶液液面上升；要阻止滲透，必須在溶液那一側加 ${sig(pi,3)} atm 的壓力，約等於 ${sig(h,3)} m 的水柱。</div>
+      <div class="hint" style="margin:4px 0 0">U 形管液面差只是示意（大於約 12 atm 時畫面不再加高，實際的液面差是上面算出的水柱高度）。在溶液側加的壓力大於 π，水就反過來流向純水，這是逆滲透。</div>`;
+  }
+  const draw=()=>tab==='t'?drawT():drawPi();
+  segT($('#v3tabs'),'m',m=>{tab=m;['v3tC','v3pre'].forEach(id=>$('#'+id).hidden=m!=='t');['v3piC','v3pre2'].forEach(id=>$('#'+id).hidden=m!=='pi');draw();});
+  segT($('#v3sol'),'sol',s=>{const[a,b]=s.split(',');sol=[a,+b];draw();});
+  ['v3m','v3c','v3t'].forEach(id=>$('#'+id).oninput=draw);
+  const pick=s=>$$('#v3sol button').find(x=>x.dataset.sol.startsWith(s+',')).click();
+  $$('#v3pre button').forEach(b=>b.onclick=()=>{const[s,m]=b.dataset.v.split(',');$('#v3m').value=m;pick(s);});
+  $$('#v3pre2 button').forEach(b=>b.onclick=()=>{const[s,c,t]=b.dataset.v.split(',');$('#v3c').value=c;$('#v3t').value=t;pick(s);});
+  draw();
+})();
+
+/* ================= V4: colloid box ================= */
+(function(){
+  const svg=$('#v4');
+  const S={
+    salt:{name:'食鹽水',type:'真溶液',size:0.3,col:null,charge:0,note:'Na⁺、Cl⁻ 離子小於 1 nm'},
+    sugar:{name:'糖水',type:'真溶液',size:0.9,col:null,charge:0,note:'蔗糖分子約 1 nm 以下'},
+    fe:{name:'氫氧化鐵膠體',type:'膠體',size:50,col:'#c0603a',charge:1,note:'膠粒帶正電，紅褐色'},
+    milk:{name:'稀牛奶',type:'膠體',size:300,col:'#f3efe6',charge:-1,note:'脂肪球、酪蛋白膠粒帶負電'},
+    starch:{name:'澱粉溶液',type:'膠體',size:20,col:'#d9e4ff',charge:-1,hydro:1,note:'親水膠體：外圍包著一層水分子'},
+    mud:{name:'泥水',type:'懸浮液',size:10000,col:'#a07a4a',charge:0,note:'泥沙顆粒大於 1000 nm，靜置會沉澱'}};
+  let k='fe',laser=true,field=false,salted=0,parts=[],t0=performance.now(),last=t0;
+  const BX=40,BY=60,BW=230,BH=190;
+  function reset(){salted=0;field=false;$('#v4field').classList.remove('on');$('#v4salt').classList.remove('on');
+    const s=S[k];parts=s.col?Array.from({length:70},()=>({x:Math.random()*BW,y:Math.random()*BH,cx:0,cy:0})):[];
+    const centers=Array.from({length:7},()=>({x:20+Math.random()*(BW-40),y:20+Math.random()*(BH-60)}));
+    parts.forEach((p,i)=>{const c=centers[i%7];p.cx=c.x;p.cy=c.y;});t0=performance.now();build();}
+  let gP,beam;
+  function build(){
+    clear(svg);const s=S[k];
+    /* laser + beaker */
+    el('rect',{x:0,y:142,width:34,height:16,rx:3,fill:'#6f86a8'},svg);
+    beam=el('g',{},svg);
+    el('rect',{x:BX,y:BY,width:BW,height:BH,rx:6,fill:s.col?'rgba(255,255,255,.04)':'rgba(54,160,255,.10)',stroke:'#e8f1ff','stroke-width':2.5},svg);
+    gP=el('g',{},svg);parts.forEach(p=>p.e=el('circle',{r:2.6,fill:s.col},gP));
+    if(field){el('rect',{x:BX+8,y:BY-20,width:10,height:BH,fill:'#5b8cff'},svg);el('rect',{x:BX+BW-18,y:BY-20,width:10,height:BH,fill:'#ff6b6b'},svg);
+      txt(svg,BX+13,BY-30,'−','lbl c');txt(svg,BX+BW-13,BY-30,'+','lbl p');}
+    txt(svg,BX+BW/2,BY+BH+18,`${s.name}（${s.type}）`,'lbl sm');
+    /* size scale */
+    const x0=300,x1=505,y=60;const X=v=>x0+(Math.log10(v)+1)/5*(x1-x0); // 0.1 nm .. 10 µm
+    el('rect',{x:X(1),y:y-10,width:X(1000)-X(1),height:20,fill:'rgba(255,216,77,.18)'},svg);
+    el('line',{x1:x0,y1:y,x2:x1,y2:y,stroke:'#9fb6d9','stroke-width':2},svg);
+    [[0.1,'0.1'],[1,'1'],[100,'100'],[1000,'1000'],[10000,'10⁴']].forEach(([v,l])=>{el('line',{x1:X(v),y1:y-6,x2:X(v),y2:y+6,stroke:'#9fb6d9'},svg);txt(svg,X(v),y+18,l,'lbl sm');});
+    txt(svg,(x0+x1)/2,y-24,'粒子直徑（nm，對數刻度）','lbl sm');txt(svg,(X(1)+X(1000))/2,y-1,'膠體','lbl sm y');
+    el('path',{d:`M${X(s.size)},${y-10} l-6,-10 h12 z`,fill:'#ff7aa8'},svg);
+    const rows=[['濾紙',s.type!=='懸浮液'],['半透膜',s.type==='真溶液'],['廷得耳效應',s.type!=='真溶液']];
+    rows.forEach((r,i)=>{txt(svg,310,120+i*34,r[0],'lbl sm','start');txt(svg,500,120+i*34,i<2?(r[1]?'能通過':'不能通過'):(r[1]?'看得到光路':'看不到'),'lbl sm '+(r[1]?'g':'p'),'end');});
+    txt(svg,310,230,s.note,'lbl sm','start');
+    out();}
+  function out(){const s=S[k];let m='';
+    if(laser)m+=s.type==='真溶液'?'雷射穿過溶液，從側面<b class="p">看不到光路</b>：粒子太小，幾乎不散射光。':s.type==='膠體'?'從側面<b class="y">看得到一條光亮的通路</b>：膠體粒子使光散射（廷得耳效應）。':'光被大量顆粒散射、阻擋，液體混濁，光照不深。';
+    if(field)m+=s.type==='真溶液'?'<br>通電時離子也會移動，但太小看不到，溶液顏色不會分離。':s.type==='懸浮液'?'<br>懸浮顆粒太大，主要受重力影響而沉澱，不易觀察到電泳。':s.charge>0?'<br>膠粒帶<b class="p">正電</b>，向<b class="c">負極</b>移動（電泳）。':'<br>膠粒帶<b class="c">負電</b>，向<b class="p">正極</b>移動（電泳）。';
+    if(salted)m+=s.type==='真溶液'?'<br>加入電解質，真溶液沒有變化。':s.hydro?'<br>澱粉是<b class="c">親水膠體</b>，外圍包著一層水分子，加少量電解質不容易凝聚；要加入大量電解質才會析出（鹽析）。':s.type==='膠體'?'<br>電解質中和了膠粒的電荷，膠粒不再互相排斥，<b class="o">聚集成大顆粒而沉澱（凝聚）</b>，例：鹵水點豆腐、明礬淨水、河口三角洲。':'<br>懸浮液本來就會沉澱，加電解質沉得更快（明礬淨水）。';
+    if(!m)m='按「雷射照射」「通電」「加入電解質」觀察這個樣品。';
+    $('#v4out').innerHTML=`<div>${m}</div>`;}
+  function frameStep(now){requestAnimationFrame(frameStep);const dt=Math.min(50,now-last)/16;last=now;if(!gP)return;const s=S[k];
+    /* beam */
+    while(beam.firstChild)beam.removeChild(beam.firstChild);
+    if(laser){const op=s.type==='膠體'?0.55:s.type==='懸浮液'?0.35:0;
+      el('rect',{x:34,y:146,width:BX-34,height:8,fill:'#ff3b3b',opacity:.9},beam);
+      const len=s.type==='懸浮液'?BW*0.45:BW;
+      if(op)el('rect',{x:BX,y:143,width:len,height:14,fill:'#ff5a5a',opacity:op,filter:''},beam);
+      if(s.type!=='懸浮液')el('rect',{x:BX+BW,y:146,width:520-BX-BW>40?28:10,height:8,fill:'#ff3b3b',opacity:.9},beam);}
+    const sett=s.type==='懸浮液'?0.25:0,agg=salted&&!s.hydro?clamp((now-salted)/1500,0,1):0;
+    parts.forEach(p=>{const j=s.type==='懸浮液'?0.25:1.2;
+      p.x+=(Math.random()-.5)*j*dt;p.y+=(Math.random()-.5)*j*dt;
+      if(field&&s.charge)p.x+=-s.charge*0.35*dt;
+      if(agg>0&&s.type==='膠體'){p.x+=(p.cx-p.x)*0.05*agg*dt;p.y+=(p.cy-p.y)*0.05*agg*dt;if(agg>=1)p.cy=Math.min(BH-6,p.cy+0.6*dt);}
+      p.y+=(sett+(salted&&s.type==='懸浮液'?0.6:0))*dt;
+      p.x=clamp(p.x,12,BW-12);p.y=clamp(p.y,4,BH-4);
+      p.e.setAttribute('cx',(BX+p.x).toFixed(1));p.e.setAttribute('cy',(BY+p.y).toFixed(1));
+      p.e.setAttribute('r',s.type==='懸浮液'?4:agg>=1&&s.type==='膠體'?3.4:2.6);});}
+  requestAnimationFrame(frameStep);
+  segT($('#v4sel'),'k',v=>{k=v;reset();});
+  $('#v4laser').onclick=()=>{laser=!laser;$('#v4laser').classList.toggle('on',laser);out();};
+  $('#v4field').onclick=()=>{field=!field;$('#v4field').classList.toggle('on',field);build();};
+  $('#v4salt').onclick=()=>{if(!salted){salted=performance.now();$('#v4salt').classList.add('on');}out();};
+  $('#v4reset').onclick=reset;
+  reset();
+})();
+/* ================= Tools panel ================= */
+(function(){
+  const tools=$('#tools'),head=$('#toolsHead');
+  /* 收合／展開：收合時只剩左側圖示列，頁面內容自動讓位（body.tools-min） */
+  const MINKEY='lesson-tools-min';
+  function setMin(m){tools.classList.toggle('min',m);document.body.classList.toggle('tools-min',m);
+    const b=$('#toolsMin');b.textContent=m?'»':'«';b.title=m?'展開教學工具':'收合成工具列';
+    try{localStorage.setItem(MINKEY,m?'1':'0');}catch(e){}}
+  let saved=null;try{saved=localStorage.getItem(MINKEY);}catch(e){}
+  setMin(innerWidth<700?true:saved!==null?saved==='1':innerWidth<900); /* 手機一律先收合，避免擠壓內容 */
+  $$('.tool-tabs button').forEach(b=>b.onclick=()=>{$$('.tool-tabs button').forEach(x=>x.classList.toggle('on',x===b));$$('.tool-pane').forEach(p=>p.classList.toggle('on',p.dataset.p===b.dataset.t));if(tools.classList.contains('min'))setMin(false);});
+  $('#toolsMin').onclick=e=>{e.stopPropagation();setMin(!tools.classList.contains('min'));};
+
+  /* big overlay */
+  const big=$('#bigShow');let bigMode=null;
+  big.onclick=()=>{big.classList.remove('on','alarm');bigMode=null;};
+  function showBig(text,sub,mode){$('#bigNum').textContent=text;$('#bigSub').textContent=sub;big.classList.add('on');bigMode=mode;}
+
+  /* audio */
+  let ac=null;function beep(times=3){if(!$('#tSound').checked)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();
+    for(let i=0;i<times;i++){const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=880;o.connect(g);g.connect(ac.destination);
+      const t0=ac.currentTime+i*0.45;g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(0.4,t0+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t0+0.35);o.start(t0);o.stop(t0+0.4);}}catch(e){}}
+
+  /* lottery */
+  let drawn=[],rolling=false;
+  function pool(){const a=+$('#lotFrom').value,b=+$('#lotTo').value,lo=Math.min(a,b),hi=Math.max(a,b);const arr=[];for(let i=lo;i<=hi;i++)if(!$('#lotNoRep').checked||!drawn.includes(i))arr.push(i);return arr;}
+  function hist(){$('#lotHist').innerHTML=drawn.map(n=>`<span>${n}</span>`).join('');$('#lotInfo').textContent=`已抽 ${drawn.length} 位，剩 ${pool().length} 位可抽`;}
+  $('#lotGo').onclick=()=>{if(rolling)return;const p=pool();if(!p.length){$('#lotNum').textContent='抽完';return;}
+    rolling=true;const num=$('#lotNum');const t0=performance.now();
+    const tick=()=>{num.textContent=p[Math.floor(Math.random()*p.length)];if(performance.now()-t0<1300){setTimeout(tick,60+(performance.now()-t0)/12);}
+      else{const pick=p[Math.floor(Math.random()*p.length)];num.textContent=pick;drawn.push(pick);hist();rolling=false;beep(1);
+        if($('#lotBig').checked)showBig(pick,'抽中座號 · 點任意處關閉','lot');}};
+    tick();};
+  $('#lotReset').onclick=()=>{drawn=[];$('#lotNum').textContent='?';hist();};
+  ['lotFrom','lotTo','lotNoRep'].forEach(id=>$('#'+id).onchange=hist);hist();
+
+  /* timer */
+  let total=180,remain=180000,endAt=0,running=false,iv=null;
+  const disp=$('#tDisp'),startBtn=$('#tStart');
+  const fmt=ms=>{const s=Math.ceil(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');};
+  function render(){disp.textContent=fmt(remain);if(bigMode==='timer')$('#bigNum').textContent=fmt(remain);}
+  function stop(){running=false;clearInterval(iv);startBtn.textContent=remain>0?'▶ 繼續':'▶ 開始';startBtn.classList.remove('stop');}
+  function set(sec){stop();total=Math.max(0,sec);remain=total*1000;disp.classList.remove('alarm');big.classList.remove('alarm');startBtn.textContent='▶ 開始';render();}
+  startBtn.onclick=()=>{if(running){remain=Math.max(0,endAt-Date.now());stop();render();return;}
+    if(remain<=0)remain=total*1000;if(remain<=0)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();}catch(e){}
+    disp.classList.remove('alarm');big.classList.remove('alarm');
+    running=true;endAt=Date.now()+remain;startBtn.textContent='⏸ 暫停';startBtn.classList.add('stop');
+    iv=setInterval(()=>{remain=Math.max(0,endAt-Date.now());render();if(remain<=0){stop();disp.classList.add('alarm');if(bigMode==='timer'){big.classList.add('alarm');$('#bigSub').textContent='時間到！點任意處關閉';}beep(4);}},200);};
+  $('#tReset').onclick=()=>set(total);
+  $$('[data-s]').forEach(b=>b.onclick=()=>set(+b.dataset.s));
+  $$('[data-d]').forEach(b=>b.onclick=()=>{const cur=running?Math.max(0,endAt-Date.now()):remain;const nv=Math.max(0,cur+(+b.dataset.d)*1000);
+    if(running){endAt=Date.now()+nv;remain=nv;}else{remain=nv;total=Math.ceil(nv/1000);}disp.classList.remove('alarm');render();});
+  $('#tBig').onclick=()=>showBig(fmt(remain),running?'計時中 · 點任意處關閉':'點任意處關閉','timer');
+
+  /* pen */
+  const cv=$('#ink'),ctx=cv.getContext('2d');let strokes=[],cur=null,active=false,color='#ff5a5a',mode='pen';
+  const COLORS=['#ff5a5a','#ffd84d','#36e0ff','#3ee08f','#ffffff','#000000'];
+  $('#penColors').innerHTML=COLORS.map((c,i)=>`<button class="sw ${i?'':'on'}" style="background:${c}" data-c="${c}" aria-label="顏色"></button>`).join('');
+  $$('#penColors .sw').forEach(b=>b.onclick=()=>{color=b.dataset.c;$$('#penColors .sw').forEach(x=>x.classList.toggle('on',x===b));if(mode==='er')setMode('pen');});
+  function setMode(m){mode=m;$$('#penModes button').forEach(x=>x.classList.toggle('on',x.dataset.m===m));}
+  $$('#penModes button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+  function size(){const d=devicePixelRatio||1;cv.width=innerWidth*d;cv.height=innerHeight*d;ctx.setTransform(d,0,0,d,0,0);redraw();}
+  function redraw(){ctx.clearRect(0,0,innerWidth,innerHeight);const sx=scrollX,sy=scrollY;
+    for(const s of strokes){if(s.pts.length<1)continue;ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+      ctx.globalCompositeOperation=s.mode==='er'?'destination-out':'source-over';ctx.globalAlpha=s.mode==='hl'?0.35:1;
+      ctx.strokeStyle=s.color;ctx.lineWidth=s.mode==='hl'?s.size*3:(s.mode==='er'?s.size*4:s.size);
+      ctx.beginPath();ctx.moveTo(s.pts[0][0]-sx,s.pts[0][1]-sy);for(const p of s.pts)ctx.lineTo(p[0]-sx,p[1]-sy);if(s.pts.length===1)ctx.lineTo(s.pts[0][0]-sx+0.1,s.pts[0][1]-sy);ctx.stroke();ctx.restore();}}
+  let raf=0;const sched=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;redraw();});};
+  addEventListener('resize',size);addEventListener('scroll',()=>{if(strokes.length)sched();},{passive:true});
+  cv.addEventListener('pointerdown',e=>{if(!active)return;cv.setPointerCapture(e.pointerId);cur={mode,color,size:+$('#penSize').value,pts:[[e.clientX+scrollX,e.clientY+scrollY]]};strokes.push(cur);sched();});
+  cv.addEventListener('pointermove',e=>{if(!cur)return;cur.pts.push([e.clientX+scrollX,e.clientY+scrollY]);sched();});
+  const end=()=>{cur=null;};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  cv.addEventListener('wheel',e=>{scrollBy(0,e.deltaY);},{passive:true});
+  function setActive(on){active=on;cv.classList.toggle('active',on);document.body.classList.toggle('inking',on);
+    const b=$('#penToggle');b.textContent=on?'⏹ 結束畫筆':'✏️ 開始畫筆';b.classList.toggle('stop',on);}
+  $('#penToggle').onclick=()=>setActive(!active);
+  $('#penUndo').onclick=()=>{strokes.pop();redraw();};
+  $('#penClear').onclick=()=>{strokes=[];redraw();};
+  addEventListener('keydown',e=>{if(e.key==='Escape'){if(active)setActive(false);lb.classList.remove('on');big.classList.remove('on','alarm');bigMode=null;}
+    if((e.ctrlKey||e.metaKey)&&e.key==='z'&&active){strokes.pop();redraw();e.preventDefault();}});
+  size();
+})();
+
+/* ================= Superscript exponents =================
+   把文字裡的 a^(m/n)、2^√2、2^1.41 自動改成真正的上標（HTML 用 <sup>，SVG 用縮小上移的 tspan）。
+   互動圖形每次重畫的文字也會被 MutationObserver 自動轉換。 */
+(function(){
+  const RE=/\^(\((?:[^()]|\([^()]*\))*\)|√?[0-9A-Za-z.]+)/g;
+  const SVGNS='http://www.w3.org/2000/svg';
+  function fix(t){
+    const s=t.nodeValue,p=t.parentNode;if(!s||s.indexOf('^')<0||!p)return;
+    if(p.closest&&p.closest('script,style,textarea,title'))return;
+    const svg=p instanceof SVGElement;const frag=document.createDocumentFragment();let last=0,m;RE.lastIndex=0;
+    const plain=x=>{if(!x)return;if(svg){const ts=document.createElementNS(SVGNS,'tspan');ts.textContent=x;frag.appendChild(ts);}else frag.appendChild(document.createTextNode(x));};
+    while((m=RE.exec(s))){
+      plain(s.slice(last,m.index));
+      let e=m[1];if(e[0]==='('&&e[e.length-1]===')')e=e.slice(1,-1);
+      if(svg){const ts=document.createElementNS(SVGNS,'tspan');ts.setAttribute('baseline-shift','super');ts.setAttribute('font-size','72%');ts.textContent=e;frag.appendChild(ts);}
+      else{const su=document.createElement('sup');su.className='ex';su.textContent=e;frag.appendChild(su);}
+      last=RE.lastIndex;}
+    if(!last)return;plain(s.slice(last));p.replaceChild(frag,t);
+  }
+  function scan(root){
+    if(root.nodeType===3){fix(root);return;}
+    if(root.nodeType!==1)return;
+    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeValue.indexOf('^')>=0?1:3});
+    const list=[];while(w.nextNode())list.push(w.currentNode);list.forEach(fix);
+  }
+  scan(document.body);
+  new MutationObserver(ms=>ms.forEach(mu=>{if(mu.type==='characterData')fix(mu.target);else mu.addedNodes.forEach(scan);}))
+    .observe(document.body,{childList:true,subtree:true,characterData:true});
+})();
+
+/* nav highlight */
+(function(){const links=$$('nav.top a');const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id));});},{rootMargin:'-40% 0px -55% 0px'});
+  $$('.unit').forEach(s=>io.observe(s));})();
+</script>
+</body>
+</html>
