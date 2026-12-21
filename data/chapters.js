@@ -3,7 +3,7 @@
   - ready: true  → 首頁與冊別目錄會顯示可點選的卡片
   - ready: false → 顯示「準備中」
   - path 是相對於網站根目錄的資料夾（結尾要有 /）
-  教科書：第二章翰林版、第三章龍騰版；其他章節做到時再加入，不要先猜章名。
+  教科書：龍騰版；其他章節做到時再加入，不要先猜章名。
 */
 window.SITE = {
   title: '高中化學互動教學網',
@@ -11,7 +11,7 @@ window.SITE = {
     {
       id: 'elective1',
       title: '選修化學 I',
-      grade: '翰林版・龍騰版',
+      grade: '龍騰版',
       path: 'elective1/',
       chapters: [
         { no: '第二章', title: '氣體', path: 'elective1/ch2/', ready: true,
